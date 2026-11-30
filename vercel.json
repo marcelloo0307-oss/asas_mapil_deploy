@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "backand/api/index.js"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "backand/api/index.js"
+    }
+  ]
+}
