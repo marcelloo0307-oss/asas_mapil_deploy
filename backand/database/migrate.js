@@ -11,19 +11,25 @@ async function runMigration() {
   console.log('==================================================');
 
   const dbUri = process.env.DATABASE_URL || process.env.DB_URI;
-  let host = process.env.DB_HOST || 'localhost';
-  let port = Number(process.env.DB_PORT) || 3306;
-  let user = process.env.DB_USER || 'root';
-  let password = process.env.DB_PASSWORD || 'Cello_12345';
-  let database = process.env.DB_NAME || 'bakpaoku_db';
+  let host = process.env.DB_HOST;
+  let port = process.env.DB_PORT ? Number(process.env.DB_PORT) : 3306;
+  let user = process.env.DB_USER;
+  let password = process.env.DB_PASSWORD;
+  let database = process.env.DB_NAME;
 
   if (dbUri) {
     const parsed = new URL(dbUri);
     host = parsed.hostname;
-    port = Number(parsed.port) || 3306;
+    port = parsed.port ? Number(parsed.port) : 3306;
     user = decodeURIComponent(parsed.username);
     password = decodeURIComponent(parsed.password);
-    database = parsed.pathname.replace(/^\//, '') || 'defaultdb';
+    database = parsed.pathname.replace(/^\//, '');
+  }
+
+  if (!host || !user || password === undefined || !database) {
+    console.error('❌ Konfigurasi database belum lengkap pada environment variables (.env).');
+    console.error('👉 Wajib mengatur DB_HOST, DB_USER, DB_PASSWORD, DB_NAME (atau DATABASE_URL).');
+    process.exit(1);
   }
 
   const isAiven = host.includes('aivencloud.com') || process.env.DB_SSL === 'true';
