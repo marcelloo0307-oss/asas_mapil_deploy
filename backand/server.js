@@ -4,6 +4,7 @@ const morgan = require('morgan');
 const path = require('path');
 const dotenv = require('dotenv');
 
+dotenv.config({ path: path.join(__dirname, '.env') });
 dotenv.config();
 
 const app = express();
@@ -64,8 +65,8 @@ app.use((req, res) => {
   });
 });
 
-// Jalankan listener jika tidak berada di lingkungan serverless Vercel
-if (!process.env.VERCEL) {
+// Jalankan listener hanya saat dijalankan langsung (bukan saat di-import Vercel / module lain)
+if (!process.env.VERCEL && require.main === module) {
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`=================================================`);
     console.log(`🚀 Server BakpaoKu aktif di http://localhost:${PORT}`);
