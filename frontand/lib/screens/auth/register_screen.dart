@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
+import '../../l10n/app_strings.dart';
+import '../../widgets/language_toggle.dart';
 import '../seller/seller_main_screen.dart';
 import '../buyer/buyer_main_screen.dart';
 
@@ -43,8 +45,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     if (name.isEmpty || email.isEmpty || password.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Nama, email, dan kata sandi wajib diisi.'),
+        SnackBar(
+          content: Text(S.t('name_email_pw_required')),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -53,8 +55,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     if (password != confirmPassword) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Konfirmasi kata sandi tidak cocok!'),
+        SnackBar(
+          content: Text(S.t('password_mismatch')),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -63,8 +65,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     if (!_agreeTerms) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Mohon setujui syarat & ketentuan terlebih dahulu.'),
+        SnackBar(
+          content: Text(S.t('agree_terms_required')),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -88,7 +90,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Selamat datang di BakpaoKu, $name!'),
+            content: Text(S.t('welcome_bakpaoku', {'name': name})),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -110,7 +112,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(res['message'] ?? 'Gagal mendaftar.'),
+            content: Text(res['message'] ?? S.t('register_failed')),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -120,7 +122,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Terjadi error: $e'),
+          content: Text(S.t('error_prefix', {'err': e})),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -137,11 +139,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              IconButton(
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(),
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: AppTheme.darkBrown),
-                onPressed: () => Navigator.maybePop(context),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  IconButton(
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(),
+                    icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: AppTheme.darkBrown),
+                    onPressed: () => Navigator.maybePop(context),
+                  ),
+                  const LanguageToggle(compact: true),
+                ],
               ),
               const SizedBox(height: 16),
               const Text(
@@ -153,67 +161,67 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
               ),
               const SizedBox(height: 4),
-              const Text(
-                'Buat akun baru',
-                style: TextStyle(
+              Text(
+                S.t('create_account'),
+                style: const TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
                   color: AppTheme.darkBrown,
                 ),
               ),
               const SizedBox(height: 4),
-              const Text(
-                'Mulai perjalanan lezatmu bersama kami.',
-                style: TextStyle(fontSize: 13.5, color: AppTheme.textMuted),
+              Text(
+                S.t('register_subtitle'),
+                style: const TextStyle(fontSize: 13.5, color: AppTheme.textMuted),
               ),
               const SizedBox(height: 24),
 
               // Nama Lengkap (Figma 04)
-              const Text('Nama lengkap', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+              Text(S.t('full_name'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
               const SizedBox(height: 6),
               TextField(
                 controller: _nameController,
-                decoration: const InputDecoration(
-                  hintText: 'Masukkan nama lengkap',
-                  prefixIcon: Icon(Icons.person_outline_rounded, color: AppTheme.secondaryOrange),
+                decoration: InputDecoration(
+                  hintText: S.t('full_name_hint'),
+                  prefixIcon: const Icon(Icons.person_outline_rounded, color: AppTheme.secondaryOrange),
                 ),
               ),
               const SizedBox(height: 14),
 
               // Email
-              const Text('Email', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+              Text(S.t('email'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
               const SizedBox(height: 6),
               TextField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(
-                  hintText: 'nama@email.com',
-                  prefixIcon: Icon(Icons.mail_outline_rounded, color: AppTheme.secondaryOrange),
+                decoration: InputDecoration(
+                  hintText: S.t('email_hint'),
+                  prefixIcon: const Icon(Icons.mail_outline_rounded, color: AppTheme.secondaryOrange),
                 ),
               ),
               const SizedBox(height: 14),
 
               // Nomor Telepon
-              const Text('Nomor telepon', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+              Text(S.t('phone_number'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
               const SizedBox(height: 6),
               TextField(
                 controller: _phoneController,
                 keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(
-                  hintText: '08xxxxxxxxxx',
-                  prefixIcon: Icon(Icons.phone_outlined, color: AppTheme.secondaryOrange),
+                decoration: InputDecoration(
+                  hintText: S.t('phone_hint'),
+                  prefixIcon: const Icon(Icons.phone_outlined, color: AppTheme.secondaryOrange),
                 ),
               ),
               const SizedBox(height: 14),
 
               // Kata Sandi
-              const Text('Kata sandi', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+              Text(S.t('password'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
               const SizedBox(height: 6),
               TextField(
                 controller: _passwordController,
                 obscureText: _obscurePassword,
                 decoration: InputDecoration(
-                  hintText: 'Minimal 8 karakter',
+                  hintText: S.t('min_8_chars'),
                   prefixIcon: const Icon(Icons.lock_outline_rounded, color: AppTheme.secondaryOrange),
                   suffixIcon: IconButton(
                     icon: Icon(
@@ -228,13 +236,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
               const SizedBox(height: 14),
 
               // Konfirmasi Kata Sandi
-              const Text('Konfirmasi kata sandi', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+              Text(S.t('confirm_password'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
               const SizedBox(height: 6),
               TextField(
                 controller: _confirmPasswordController,
                 obscureText: _obscureConfirmPassword,
                 decoration: InputDecoration(
-                  hintText: 'Ulangi kata sandi',
+                  hintText: S.t('repeat_password'),
                   prefixIcon: const Icon(Icons.lock_reset_rounded, color: AppTheme.secondaryOrange),
                   suffixIcon: IconButton(
                     icon: Icon(
@@ -249,16 +257,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
               const SizedBox(height: 18),
 
               // Daftar Sebagai (Role Selection Segmented - Figma 04)
-              const Text('Daftar sebagai:', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+              Text(S.t('register_as'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
               const SizedBox(height: 8),
               Row(
                 children: [
                   Expanded(
-                    child: _buildRoleSelector('pembeli', 'Pembeli', Icons.shopping_basket_outlined),
+                    child: _buildRoleSelector('pembeli', S.t('role_buyer'), Icons.shopping_basket_outlined),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: _buildRoleSelector('penjual', 'Penjual (UMKM)', Icons.storefront_outlined),
+                    child: _buildRoleSelector('penjual', S.t('role_seller'), Icons.storefront_outlined),
                   ),
                 ],
               ),
@@ -278,10 +286,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Saya menyetujui syarat & ketentuan yang berlaku',
-                      style: TextStyle(fontSize: 12.5, color: AppTheme.textDark),
+                      S.t('agree_terms'),
+                      style: const TextStyle(fontSize: 12.5, color: AppTheme.textDark),
                     ),
                   ),
                 ],
@@ -300,7 +308,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   onPressed: _isLoading ? null : _handleRegister,
                   child: _isLoading
                       ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                      : const Text('Daftar', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                      : Text(S.t('register'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                 ),
               ),
 
@@ -308,12 +316,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('Sudah punya akun? ', style: TextStyle(color: AppTheme.textMuted, fontSize: 13.5)),
+                  Text(S.t('already_have_account'), style: const TextStyle(color: AppTheme.textMuted, fontSize: 13.5)),
                   GestureDetector(
                     onTap: () => Navigator.pop(context),
-                    child: const Text(
-                      'Masuk',
-                      style: TextStyle(
+                    child: Text(
+                      S.t('sign_in'),
+                      style: const TextStyle(
                         color: AppTheme.primaryOrange,
                         fontWeight: FontWeight.bold,
                         fontSize: 13.5,

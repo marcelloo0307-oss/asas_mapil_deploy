@@ -7,6 +7,7 @@ import '../../services/api_service.dart';
 import '../../models/product_model.dart';
 import '../../models/category_model.dart';
 import '../../widgets/bakpao_image.dart';
+import '../../l10n/app_strings.dart';
 
 class AddEditProductScreen extends StatefulWidget {
   final ProductModel? product;
@@ -101,9 +102,9 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Foto produk',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                Text(
+                  S.t('product_photo'),
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                 ),
                 const SizedBox(height: 14),
                 ListTile(
@@ -112,7 +113,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                     decoration: const BoxDecoration(color: Color(0xFFFFF4E6), shape: BoxShape.circle),
                     child: const Icon(Icons.photo_library_outlined, color: AppTheme.primaryOrange),
                   ),
-                  title: const Text('Pilih dari galeri', style: TextStyle(fontWeight: FontWeight.w600)),
+                  title: Text(S.t('choose_gallery'), style: const TextStyle(fontWeight: FontWeight.w600)),
                   onTap: () {
                     Navigator.pop(ctx);
                     _pickImage(ImageSource.gallery);
@@ -124,7 +125,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                     decoration: const BoxDecoration(color: Color(0xFFFFF4E6), shape: BoxShape.circle),
                     child: const Icon(Icons.camera_alt_outlined, color: AppTheme.primaryOrange),
                   ),
-                  title: const Text('Ambil foto dari kamera', style: TextStyle(fontWeight: FontWeight.w600)),
+                  title: Text(S.t('take_camera'), style: const TextStyle(fontWeight: FontWeight.w600)),
                   onTap: () {
                     Navigator.pop(ctx);
                     _pickImage(ImageSource.camera);
@@ -155,7 +156,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal memilih gambar: $e'), backgroundColor: AppTheme.dangerRed),
+        SnackBar(content: Text(S.t('pick_image_failed', {'err': e})), backgroundColor: AppTheme.dangerRed),
       );
     }
   }
@@ -168,8 +169,8 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
 
     if (name.isEmpty || priceStr.isEmpty || stockStr.isEmpty || _selectedCategoryId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Nama, harga, stok, dan kategori wajib diisi!'),
+        SnackBar(
+          content: Text(S.t('product_fields_required')),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -181,8 +182,8 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
 
     if (price == null || stock == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Harga dan stok harus berupa angka valid.'),
+        SnackBar(
+          content: Text(S.t('valid_number_required')),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -241,15 +242,15 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  isEdit ? 'Perubahan disimpan!' : 'Produk berhasil ditambahkan!',
+                  isEdit ? S.t('changes_saved') : S.t('product_added'),
                   style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Produk bakpaomu kini siap dilihat oleh para pembeli.',
+                Text(
+                  S.t('product_ready_sub'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 13, color: AppTheme.textMuted),
+                  style: const TextStyle(fontSize: 13, color: AppTheme.textMuted),
                 ),
                 const SizedBox(height: 24),
                 SizedBox(
@@ -260,7 +261,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                       Navigator.pop(ctx);
                       Navigator.pop(context);
                     },
-                    child: const Text('Selesai'),
+                    child: Text(S.t('done')),
                   ),
                 ),
               ],
@@ -271,7 +272,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(res['message'] ?? 'Gagal menyimpan produk.'),
+            content: Text(res['message'] ?? S.t('save_product_failed')),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -280,7 +281,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
       setState(() => _isLoading = false);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Terjadi error: $e'), backgroundColor: AppTheme.dangerRed),
+        SnackBar(content: Text(S.t('error_prefix', {'err': e})), backgroundColor: AppTheme.dangerRed),
       );
     }
   }
@@ -304,7 +305,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
     return Scaffold(
       backgroundColor: AppTheme.creamBg,
       appBar: AppBar(
-        title: Text(isEdit ? 'Edit produk' : 'Tambah produk'),
+        title: Text(isEdit ? S.t('edit_product') : S.t('add_product')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
           onPressed: () => Navigator.pop(context),
@@ -316,7 +317,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Upload Foto Box (Screen 11 / 12 Figma)
-            const Text('Foto Produk', style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.darkBrown)),
+            Text(S.t('product_photo'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppTheme.darkBrown)),
             const SizedBox(height: 8),
             GestureDetector(
               onTap: _showImagePickerModal,
@@ -391,14 +392,14 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                                 child: const Icon(Icons.camera_alt_outlined, color: AppTheme.primaryOrange, size: 28),
                               ),
                               const SizedBox(height: 10),
-                              const Text(
-                                'Sentuh untuk upload foto bakpao',
-                                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTheme.darkBrown),
+                              Text(
+                                S.t('tap_upload_photo'),
+                                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTheme.darkBrown),
                               ),
                               const SizedBox(height: 4),
-                              const Text(
-                                'Format JPG, PNG, WEBP (Maks 5MB)',
-                                style: TextStyle(fontSize: 11, color: AppTheme.textMuted),
+                              Text(
+                                S.t('photo_format_hint'),
+                                style: const TextStyle(fontSize: 11, color: AppTheme.textMuted),
                               ),
                             ],
                           ),
@@ -407,11 +408,11 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
             const SizedBox(height: 20),
 
             // Nama Produk
-            const Text('Nama Produk', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+            Text(S.t('product_name'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
             const SizedBox(height: 6),
             TextField(
               controller: _nameController,
-              decoration: const InputDecoration(hintText: 'Misal: Bakpao Cokelat Lumer'),
+              decoration: InputDecoration(hintText: S.t('product_name_hint')),
             ),
             const SizedBox(height: 16),
 
@@ -422,7 +423,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Harga (Rp)', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+                      Text(S.t('price_rp'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: _priceController,
@@ -437,7 +438,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Stok (Pcs)', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+                      Text(S.t('stock_pcs'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: _stockController,
@@ -452,7 +453,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
             const SizedBox(height: 16),
 
             // Kategori Dropdown
-            const Text('Kategori', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+            Text(S.t('category'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
             const SizedBox(height: 6),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -465,11 +466,11 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                 child: DropdownButton<int>(
                   value: _selectedCategoryId,
                   isExpanded: true,
-                  hint: const Text('Pilih Kategori'),
+                  hint: Text(S.t('select_category')),
                   items: _categories.map((cat) {
                     return DropdownMenuItem<int>(
                       value: cat.id,
-                      child: Text(cat.name),
+                      child: Text(S.category(cat.name)),
                     );
                   }).toList(),
                   onChanged: (val) {
@@ -481,13 +482,13 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
             const SizedBox(height: 16),
 
             // Deskripsi
-            const Text('Deskripsi Produk', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+            Text(S.t('product_description'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
             const SizedBox(height: 6),
             TextField(
               controller: _descController,
               maxLines: 4,
-              decoration: const InputDecoration(
-                hintText: 'Tuliskan deskripsi rasa, isian bahan, atau keunikan bakpaomu...',
+              decoration: InputDecoration(
+                hintText: S.t('product_desc_hint'),
               ),
             ),
 
@@ -496,7 +497,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Status Produk Aktif (Tampil di etalase)', style: TextStyle(fontWeight: FontWeight.w600)),
+                  Text(S.t('active_status_label'), style: const TextStyle(fontWeight: FontWeight.w600)),
                   Switch(
                     value: _isActive,
                     activeColor: AppTheme.primaryOrange,
@@ -520,7 +521,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                         height: 22,
                         child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                       )
-                    : Text(isEdit ? 'Simpan Perubahan' : 'Simpan Produk'),
+                    : Text(isEdit ? S.t('save_changes') : S.t('save_product')),
               ),
             ),
             const SizedBox(height: 24),

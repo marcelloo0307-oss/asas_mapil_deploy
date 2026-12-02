@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
 import '../../models/order_model.dart';
+import '../../l10n/app_strings.dart';
 import 'buyer_main_screen.dart';
 
 class OrderTrackingScreen extends StatefulWidget {
@@ -51,30 +52,30 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
     if (_order == null) {
       return Scaffold(
         backgroundColor: AppTheme.creamBg,
-        appBar: AppBar(title: const Text('Detail Pengiriman')),
-        body: const Center(child: Text('Pesanan tidak ditemukan.')),
+        appBar: AppBar(title: Text(S.t('shipping_detail'))),
+        body: Center(child: Text(S.t('order_not_found'))),
       );
     }
 
     final order = _order!;
 
     int currentStep = 1;
-    String statusTitle = 'Pesanan Sedang Disiapkan';
+    String statusTitle = S.t('status_preparing');
     if (order.status == 'diproses') {
       currentStep = 2;
-      statusTitle = 'Bakpao Sedang Dikukus Hangat!';
+      statusTitle = S.t('status_steaming');
     } else if (order.status == 'dikirim') {
       currentStep = 3;
-      statusTitle = 'Bakpaomu Sedang di Jalan!';
+      statusTitle = S.t('status_on_the_way');
     } else if (order.status == 'selesai') {
       currentStep = 4;
-      statusTitle = 'Pesanan Telah Tiba!';
+      statusTitle = S.t('status_arrived');
     }
 
     return Scaffold(
       backgroundColor: AppTheme.creamBg,
       appBar: AppBar(
-        title: const Text('Detail pengiriman'),
+        title: Text(S.t('shipping_detail')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
           onPressed: () {
@@ -117,10 +118,10 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
-                    children: const [
-                      Icon(Icons.delivery_dining_rounded, color: AppTheme.secondaryOrange, size: 22),
-                      SizedBox(width: 8),
-                      Text('ESTIMASI TIBA: 15.30 - 16.00 WIB', style: TextStyle(color: Color(0xFFF1E3D3), fontSize: 11.5, fontWeight: FontWeight.bold)),
+                    children: [
+                      const Icon(Icons.delivery_dining_rounded, color: AppTheme.secondaryOrange, size: 22),
+                      const SizedBox(width: 8),
+                      Text(S.t('eta_banner'), style: const TextStyle(color: Color(0xFFF1E3D3), fontSize: 11.5, fontWeight: FontWeight.bold)),
                     ],
                   ),
                   const SizedBox(height: 8),
@@ -130,7 +131,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Nomor Pesanan: ${order.orderNumber}',
+                    S.t('order_number_short', {'number': order.orderNumber}),
                     style: const TextStyle(color: Color(0xFFF1E3D3), fontSize: 12),
                   ),
                 ],
@@ -161,15 +162,15 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: const [
-                        Text(
+                      children: [
+                        const Text(
                           'Budi Santoso',
                           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: AppTheme.darkBrown),
                         ),
-                        SizedBox(height: 2),
+                        const SizedBox(height: 2),
                         Text(
-                          'Kurir Instan • Motor Beat D 1487 SA',
-                          style: TextStyle(fontSize: 12, color: AppTheme.textMuted),
+                          S.t('courier_info'),
+                          style: const TextStyle(fontSize: 12, color: AppTheme.textMuted),
                         ),
                       ],
                     ),
@@ -180,7 +181,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                       icon: const Icon(Icons.phone_rounded, color: AppTheme.successGreen, size: 20),
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Menghubungi kurir...')),
+                          SnackBar(content: Text(S.t('calling_courier'))),
                         );
                       },
                     ),
@@ -201,36 +202,36 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Perjalanan pesanan', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppTheme.darkBrown)),
+                  Text(S.t('order_journey'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppTheme.darkBrown)),
                   const SizedBox(height: 18),
                   _buildTrackingStep(
                     time: '15.05',
-                    title: 'Dalam pengiriman',
-                    desc: 'Kurir sedang menuju ke alamatmu',
+                    title: S.t('step_shipping_title'),
+                    desc: S.t('step_shipping_desc'),
                     isDone: currentStep >= 3,
                     isCurrent: currentStep == 3,
                     isLast: false,
                   ),
                   _buildTrackingStep(
                     time: '14.50',
-                    title: 'Pesanan siap dikirim',
-                    desc: 'Bakpao selesai dikukus hangat dan dipacking',
+                    title: S.t('step_ready_title'),
+                    desc: S.t('step_ready_desc'),
                     isDone: currentStep >= 2,
                     isCurrent: currentStep == 2,
                     isLast: false,
                   ),
                   _buildTrackingStep(
                     time: '14.35',
-                    title: 'Pembayaran terkonfirmasi',
-                    desc: 'Toko ${order.storeName ?? "Bakpao Bunda"} menerima pesanan',
+                    title: S.t('step_paid_title'),
+                    desc: S.t('step_paid_desc', {'store': order.storeName ?? 'Bakpao Bunda'}),
                     isDone: currentStep >= 1,
                     isCurrent: false,
                     isLast: false,
                   ),
                   _buildTrackingStep(
                     time: '14.30',
-                    title: 'Pesanan dibuat',
-                    desc: 'Menunggu konfirmasi dapur',
+                    title: S.t('step_created_title'),
+                    desc: S.t('step_created_desc'),
                     isDone: true,
                     isCurrent: currentStep == 1,
                     isLast: true,
@@ -251,11 +252,11 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Row(
+                  Row(
                     children: [
-                      Icon(Icons.location_on_rounded, color: AppTheme.primaryOrange, size: 20),
-                      SizedBox(width: 8),
-                      Text('Alamat Tujuan', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                      const Icon(Icons.location_on_rounded, color: AppTheme.primaryOrange, size: 20),
+                      const SizedBox(width: 8),
+                      Text(S.t('destination_address'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                     ],
                   ),
                   const SizedBox(height: 8),
@@ -267,7 +268,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Total Pembayaran:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5)),
+                      Text(S.t('total_payment'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5)),
                       Text(
                         _currencyFormat.format(order.grandTotal),
                         style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: AppTheme.primaryOrange),
@@ -295,7 +296,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                     (route) => false,
                   );
                 },
-                child: const Text('Kembali ke Beranda', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                child: Text(S.t('back_to_home'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
               ),
             ),
             const SizedBox(height: 16),

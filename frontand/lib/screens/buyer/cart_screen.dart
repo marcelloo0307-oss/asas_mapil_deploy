@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import '../../theme/app_theme.dart';
 import '../../services/cart_service.dart';
 import '../../widgets/bakpao_image.dart';
+import '../../l10n/app_strings.dart';
 import 'checkout_screen.dart';
 
 class CartScreen extends StatelessWidget {
@@ -16,7 +17,7 @@ class CartScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppTheme.creamBg,
       appBar: AppBar(
-        title: const Text('Keranjang saya'),
+        title: Text(S.t('my_cart')),
         leading: Navigator.canPop(context)
             ? IconButton(
                 icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
@@ -43,14 +44,14 @@ class CartScreen extends StatelessWidget {
                     child: const Icon(Icons.shopping_bag_outlined, size: 64, color: AppTheme.secondaryOrange),
                   ),
                   const SizedBox(height: 20),
-                  const Text(
-                    'Keranjangmu masih kosong',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                  Text(
+                    S.t('cart_empty'),
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Yuk, pilih bakpao kukus hangat kesukaanmu!',
-                    style: TextStyle(fontSize: 14, color: AppTheme.textMuted),
+                  Text(
+                    S.t('cart_empty_sub'),
+                    style: const TextStyle(fontSize: 14, color: AppTheme.textMuted),
                   ),
                   const SizedBox(height: 24),
                   if (Navigator.canPop(context))
@@ -59,7 +60,7 @@ class CartScreen extends StatelessWidget {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                       ),
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Mulai Belanja'),
+                      child: Text(S.t('start_shopping')),
                     ),
                 ],
               ),
@@ -74,13 +75,13 @@ class CartScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Pilihan lezatmu',
-                      style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                    Text(
+                      S.t('delicious_picks'),
+                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${cartService.totalItemCount} produk pilihan siap disantap hangat',
+                      S.t('cart_ready_sub', {'count': cartService.totalItemCount}),
                       style: const TextStyle(fontSize: 12.5, color: AppTheme.textMuted),
                     ),
                   ],
@@ -129,12 +130,12 @@ class CartScreen extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  product.name,
-                                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5, color: AppTheme.darkBrown),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
+                                  Text(
+                                    S.productName(product.name),
+                                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5, color: AppTheme.darkBrown),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 const SizedBox(height: 4),
                                 Text(
                                   currencyFormat.format(product.price),
@@ -199,7 +200,7 @@ class CartScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Subtotal pesanan:', style: TextStyle(color: AppTheme.textMuted)),
+                          Text(S.t('order_subtotal'), style: const TextStyle(color: AppTheme.textMuted)),
                           Text(
                             currencyFormat.format(cartService.subtotal),
                             style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown),
@@ -210,7 +211,7 @@ class CartScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Ongkos kirim kurir:', style: TextStyle(color: AppTheme.textMuted)),
+                          Text(S.t('courier_shipping'), style: const TextStyle(color: AppTheme.textMuted)),
                           Text(
                             currencyFormat.format(cartService.shippingFee),
                             style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown),
@@ -221,7 +222,7 @@ class CartScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Total pembayaran:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                          Text(S.t('total_payment'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
                           Text(
                             currencyFormat.format(cartService.grandTotal),
                             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: AppTheme.primaryOrange),
@@ -243,7 +244,7 @@ class CartScreen extends StatelessWidget {
                               MaterialPageRoute(builder: (_) => const CheckoutScreen()),
                             );
                           },
-                          child: const Text('Lanjut ke Pembayaran', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                          child: Text(S.t('proceed_checkout'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                         ),
                       ),
                     ],

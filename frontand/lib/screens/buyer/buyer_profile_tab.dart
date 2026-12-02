@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
 import '../../services/cart_service.dart';
+import '../../services/language_service.dart';
 import '../../models/user_model.dart';
+import '../../l10n/app_strings.dart';
+import '../../widgets/language_toggle.dart';
 import '../auth/login_screen.dart';
 import 'cart_screen.dart';
 
@@ -84,41 +87,41 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    'Perbarui Profil',
-                    style: TextStyle(
+                  Text(
+                    S.t('edit_profile_title'),
+                    style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: AppTheme.darkBrown,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Nama dan nomor HP akan disimpan langsung ke database.',
-                    style: TextStyle(fontSize: 12.5, color: AppTheme.textMuted),
+                  Text(
+                    S.t('edit_profile_desc'),
+                    style: const TextStyle(fontSize: 12.5, color: AppTheme.textMuted),
                   ),
                   const SizedBox(height: 18),
 
-                  const Text(
-                    'Nama Lengkap',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                  Text(
+                    S.t('full_name'),
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                   ),
                   const SizedBox(height: 6),
                   TextField(
                     controller: nameCtrl,
-                    decoration: const InputDecoration(hintText: 'Contoh: Nadia Putri'),
+                    decoration: InputDecoration(hintText: S.t('name_hint_example')),
                   ),
                   const SizedBox(height: 14),
 
-                  const Text(
-                    'Nomor Telepon / WhatsApp',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                  Text(
+                    S.t('phone_number'),
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                   ),
                   const SizedBox(height: 6),
                   TextField(
                     controller: phoneCtrl,
                     keyboardType: TextInputType.phone,
-                    decoration: const InputDecoration(hintText: 'Contoh: 081234567890'),
+                    decoration: InputDecoration(hintText: S.t('phone_hint_example')),
                   ),
                   const SizedBox(height: 22),
 
@@ -138,8 +141,8 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
 
                               if (newName.isEmpty || newPhone.isEmpty) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('Nama dan nomor telepon wajib diisi.'),
+                                  SnackBar(
+                                    content: Text(S.t('name_phone_required')),
                                     backgroundColor: AppTheme.dangerRed,
                                   ),
                                 );
@@ -155,8 +158,8 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                               if (!mounted) return;
                               if (res['success'] == true) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('Profil berhasil diperbarui!'),
+                                  SnackBar(
+                                    content: Text(S.t('profile_updated')),
                                     backgroundColor: AppTheme.successGreen,
                                   ),
                                 );
@@ -164,7 +167,7 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                               } else {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: Text(res['message'] ?? 'Gagal memperbarui profil.'),
+                                    content: Text(res['message'] ?? S.t('profile_update_failed')),
                                     backgroundColor: AppTheme.dangerRed,
                                   ),
                                 );
@@ -176,9 +179,9 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                               height: 20,
                               child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                             )
-                          : const Text(
-                              'Simpan Perubahan',
-                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                          : Text(
+                              S.t('save_changes'),
+                              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                             ),
                     ),
                   ),
@@ -228,26 +231,26 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    'Alamat Pengiriman Utama',
-                    style: TextStyle(
+                  Text(
+                    S.t('primary_shipping_address'),
+                    style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: AppTheme.darkBrown,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Alamat ini akan otomatis digunakan saat checkout pesanan.',
-                    style: TextStyle(fontSize: 12.5, color: AppTheme.textMuted),
+                  Text(
+                    S.t('primary_address_desc'),
+                    style: const TextStyle(fontSize: 12.5, color: AppTheme.textMuted),
                   ),
                   const SizedBox(height: 16),
 
                   TextField(
                     controller: addrCtrl,
                     maxLines: 3,
-                    decoration: const InputDecoration(
-                      hintText: 'Tulis nama jalan, nomor rumah, RT/RW, kecamatan, dan kota...',
+                    decoration: InputDecoration(
+                      hintText: S.t('address_hint'),
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -266,8 +269,8 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                               final text = addrCtrl.text.trim();
                               if (text.isEmpty) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('Alamat tidak boleh kosong.'),
+                                  SnackBar(
+                                    content: Text(S.t('address_empty_err')),
                                     backgroundColor: AppTheme.dangerRed,
                                   ),
                                 );
@@ -283,8 +286,8 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                               if (!mounted) return;
                               setState(() => _shippingAddress = text);
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Alamat pengiriman berhasil diperbarui.'),
+                                SnackBar(
+                                  content: Text(S.t('address_updated')),
                                   backgroundColor: AppTheme.successGreen,
                                 ),
                               );
@@ -295,9 +298,9 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                               height: 20,
                               child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                             )
-                          : const Text(
-                              'Simpan Alamat',
-                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                          : Text(
+                              S.t('save_address'),
+                              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                             ),
                     ),
                   ),
@@ -318,32 +321,33 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
       builder: (ctx) => AlertDialog(
         backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text('Server Backend API', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        title: Text(S.t('api_settings'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Ubah URL backend jika menguji pada perangkat lain (misal emulator atau HP fisik):',
-              style: TextStyle(fontSize: 12.5, color: AppTheme.textMuted),
+            Text(
+              S.t('api_settings_desc'),
+              style: const TextStyle(fontSize: 12.5, color: AppTheme.textMuted),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: controller,
-              decoration: const InputDecoration(hintText: 'http://localhost:5000'),
+              decoration: const InputDecoration(hintText: 'https://bakpaoku-api.vercel.app'),
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Batal')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(S.t('cancel'))),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primaryOrange),
-            onPressed: () {
-              ApiService().setBaseUrl(controller.text.trim());
+            onPressed: () async {
+              await ApiService().setBaseUrl(controller.text);
+              if (!ctx.mounted) return;
               Navigator.pop(ctx);
               _loadProfileData();
             },
-            child: const Text('Terapkan'),
+            child: Text(S.t('apply')),
           ),
         ],
       ),
@@ -357,18 +361,18 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
       builder: (ctx) => AlertDialog(
         backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text(
-          'Keluar dari Akun?',
-          style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+        title: Text(
+          S.t('logout_title'),
+          style: const TextStyle(fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
         ),
-        content: const Text(
-          'Apakah Anda yakin ingin keluar dari aplikasi BakpaoKu?',
-          style: TextStyle(color: AppTheme.textMuted, fontSize: 13.5),
+        content: Text(
+          S.t('logout_buyer_desc'),
+          style: const TextStyle(color: AppTheme.textMuted, fontSize: 13.5),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: AppTheme.textMuted)),
+            child: Text(S.t('cancel'), style: const TextStyle(color: AppTheme.textMuted)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppTheme.dangerRed),
@@ -381,7 +385,7 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                 (route) => false,
               );
             },
-            child: const Text('Ya, Keluar'),
+            child: Text(S.t('yes_logout')),
           ),
         ],
       ),
@@ -413,14 +417,20 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Header (Figma Screen 28: Akun saya)
-                const Text(
-                  'Akun saya',
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: AppTheme.darkBrown,
-                    letterSpacing: -0.5,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      S.t('my_account'),
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: AppTheme.darkBrown,
+                        letterSpacing: -0.5,
+                      ),
+                    ),
+                    const LanguageToggle(compact: true),
+                  ],
                 ),
                 const SizedBox(height: 16),
 
@@ -483,9 +493,9 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                                 color: const Color(0xFFFFF0E0),
                                 borderRadius: BorderRadius.circular(6),
                               ),
-                              child: const Text(
-                                'Pembeli',
-                                style: TextStyle(
+                              child: Text(
+                                S.t('role_buyer'),
+                                style: const TextStyle(
                                   color: AppTheme.primaryOrange,
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,
@@ -506,8 +516,8 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                     Expanded(
                       child: _buildStatChip(
                         icon: Icons.receipt_long_rounded,
-                        title: 'Pesanan',
-                        value: '$_orderCount Pesanan',
+                        title: S.t('stat_orders'),
+                        value: S.t('stat_orders_val', {'count': _orderCount}),
                         onTap: widget.onNavigateToOrders,
                       ),
                     ),
@@ -515,8 +525,8 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                     Expanded(
                       child: _buildStatChip(
                         icon: Icons.shopping_bag_outlined,
-                        title: 'Keranjang',
-                        value: '$cartCount Item',
+                        title: S.t('stat_cart'),
+                        value: S.t('stat_cart_val', {'count': cartCount}),
                         onTap: () {
                           Navigator.push(
                             context,
@@ -529,8 +539,8 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                     Expanded(
                       child: _buildStatChip(
                         icon: Icons.location_on_outlined,
-                        title: 'Alamat',
-                        value: 'Tersimpan',
+                        title: S.t('stat_address'),
+                        value: S.t('stat_saved'),
                         onTap: _showEditAddressModal,
                       ),
                     ),
@@ -539,9 +549,9 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                 const SizedBox(height: 22),
 
                 // 3. PENGATURAN AKUN (Figma Screen 28: Ringkas, Rapi & Tidak Kebanyakan)
-                const Text(
-                  'Pengaturan akun',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                Text(
+                  S.t('account_settings'),
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                 ),
                 const SizedBox(height: 10),
 
@@ -555,21 +565,28 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                     children: [
                       _buildMenuItem(
                         icon: Icons.person_outline_rounded,
-                        title: 'Edit profil',
+                        title: S.t('edit_profile'),
                         subtitle: '$name • $phone',
                         onTap: _showEditProfileModal,
                       ),
                       const Divider(color: Color(0xFFF6ECE0), height: 1),
                       _buildMenuItem(
                         icon: Icons.location_on_outlined,
-                        title: 'Alamat pengiriman',
+                        title: S.t('shipping_address'),
                         subtitle: _shippingAddress,
                         onTap: _showEditAddressModal,
                       ),
                       const Divider(color: Color(0xFFF6ECE0), height: 1),
                       _buildMenuItem(
+                        icon: Icons.translate_rounded,
+                        title: S.t('language'),
+                        subtitle: LanguageService().isEnglish ? 'English (Active) — Tap to switch to ID' : 'Bahasa Indonesia (Aktif) — Ketuk ke EN',
+                        onTap: () => LanguageService().toggleLanguage(),
+                      ),
+                      const Divider(color: Color(0xFFF6ECE0), height: 1),
+                      _buildMenuItem(
                         icon: Icons.dns_outlined,
-                        title: 'Pengaturan Server API',
+                        title: S.t('api_settings'),
                         subtitle: ApiService().baseUrl,
                         onTap: _showServerSettingsDialog,
                       ),
@@ -583,9 +600,9 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                   child: TextButton.icon(
                     onPressed: _logout,
                     icon: const Icon(Icons.logout_rounded, color: AppTheme.dangerRed, size: 19),
-                    label: const Text(
-                      'Keluar dari akun',
-                      style: TextStyle(
+                    label: Text(
+                      S.t('logout'),
+                      style: const TextStyle(
                         color: AppTheme.dangerRed,
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
@@ -598,7 +615,7 @@ class _BuyerProfileTabState extends State<BuyerProfileTab> {
                 // Footer (Sesuai Figma Screen 28)
                 Center(
                   child: Text(
-                    'BakpaoKu v1.0.0 • Dibuat untuk UMKM',
+                    S.t('app_footer'),
                     style: TextStyle(
                       fontSize: 11.5,
                       color: AppTheme.textMuted.withValues(alpha: 0.7),

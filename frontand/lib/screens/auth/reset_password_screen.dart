@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
+import '../../l10n/app_strings.dart';
 import 'password_updated_screen.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
@@ -33,8 +34,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
     if (newPassword.isEmpty || confirmPassword.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Mohon isi kata sandi baru dan konfirmasinya.'),
+        SnackBar(
+          content: Text(S.t('fill_new_password')),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -43,8 +44,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
     if (newPassword != confirmPassword) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Konfirmasi kata sandi tidak cocok!'),
+        SnackBar(
+          content: Text(S.t('password_mismatch')),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -67,7 +68,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(res['message'] ?? 'Gagal memperbarui kata sandi.'),
+            content: Text(res['message'] ?? S.t('password_update_failed')),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -77,7 +78,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Terjadi error: $e'),
+          content: Text(S.t('error_prefix', {'err': e})),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -114,42 +115,42 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               ),
               const SizedBox(height: 20),
 
-              const Text(
-                'Kata sandi baru',
-                style: TextStyle(
+              Text(
+                S.t('new_password_title'),
+                style: const TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
                   color: AppTheme.darkBrown,
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Masukkan kode dari email, lalu buat kata sandi baru untuk mengamankan akunmu.',
-                style: TextStyle(fontSize: 14, color: AppTheme.textMuted, height: 1.45),
+              Text(
+                S.t('new_password_subtitle'),
+                style: const TextStyle(fontSize: 14, color: AppTheme.textMuted, height: 1.45),
               ),
               const SizedBox(height: 24),
 
               // Kode Verifikasi (Figma 06)
-              const Text('Kode verifikasi', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+              Text(S.t('verification_code'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
               const SizedBox(height: 8),
               TextField(
                 controller: _codeController,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  hintText: '6 digit kode dari email',
-                  prefixIcon: Icon(Icons.pin_outlined, color: AppTheme.secondaryOrange),
+                decoration: InputDecoration(
+                  hintText: S.t('code_hint'),
+                  prefixIcon: const Icon(Icons.pin_outlined, color: AppTheme.secondaryOrange),
                 ),
               ),
               const SizedBox(height: 16),
 
               // Kata Sandi Baru
-              const Text('Kata sandi baru', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+              Text(S.t('new_password'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
               const SizedBox(height: 8),
               TextField(
                 controller: _newPasswordController,
                 obscureText: _obscurePassword,
                 decoration: InputDecoration(
-                  hintText: 'Minimal 8 karakter',
+                  hintText: S.t('min_8_chars'),
                   prefixIcon: const Icon(Icons.lock_outline_rounded, color: AppTheme.secondaryOrange),
                   suffixIcon: IconButton(
                     icon: Icon(
@@ -164,13 +165,13 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               const SizedBox(height: 16),
 
               // Konfirmasi Kata Sandi Baru
-              const Text('Konfirmasi kata sandi baru', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+              Text(S.t('confirm_new_password'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
               const SizedBox(height: 8),
               TextField(
                 controller: _confirmPasswordController,
                 obscureText: _obscureConfirm,
                 decoration: InputDecoration(
-                  hintText: 'Ulangi kata sandi baru',
+                  hintText: S.t('repeat_new_password'),
                   prefixIcon: const Icon(Icons.lock_outline_rounded, color: AppTheme.secondaryOrange),
                   suffixIcon: IconButton(
                     icon: Icon(
@@ -200,7 +201,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           height: 22,
                           child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                         )
-                      : const Text('Simpan kata sandi', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                      : Text(S.t('save_password'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                 ),
               ),
               const SizedBox(height: 20),

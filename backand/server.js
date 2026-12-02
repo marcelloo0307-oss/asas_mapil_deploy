@@ -18,6 +18,15 @@ app.use(morgan('dev'));
 // Static folder untuk file upload (gambar produk & toko)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+// Root endpoint
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'BakpaoKu API Server is running on Vercel / Node.js!',
+    health: '/api/health',
+  });
+});
+
 // Health check endpoint
 app.get('/api/health', (req, res) => {
   res.status(200).json({

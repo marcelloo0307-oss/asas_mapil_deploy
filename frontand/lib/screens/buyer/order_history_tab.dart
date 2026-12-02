@@ -4,6 +4,7 @@ import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
 import '../../models/order_model.dart';
 import '../../widgets/bakpao_image.dart';
+import '../../l10n/app_strings.dart';
 import 'order_tracking_screen.dart';
 
 class OrderHistoryTab extends StatefulWidget {
@@ -50,11 +51,11 @@ class _OrderHistoryTabState extends State<OrderHistoryTab> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(20, 16, 20, 8),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
               child: Text(
-                'Pesanan saya',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                S.t('my_orders'),
+                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
               ),
             ),
 
@@ -87,7 +88,7 @@ class _OrderHistoryTabState extends State<OrderHistoryTab> {
                         ),
                       ),
                       child: Text(
-                        status,
+                        S.orderStatus(status),
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
@@ -119,9 +120,9 @@ class _OrderHistoryTabState extends State<OrderHistoryTab> {
                                 child: const Icon(Icons.receipt_long_rounded, size: 50, color: AppTheme.secondaryOrange),
                               ),
                               const SizedBox(height: 16),
-                              const Text(
-                                'Belum ada riwayat pesanan',
-                                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                              Text(
+                                S.t('no_order_history'),
+                                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                               ),
                             ],
                           ),
@@ -204,7 +205,7 @@ class _OrderHistoryTabState extends State<OrderHistoryTab> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    order.storeName ?? 'Toko Bakpao',
+                    order.storeName ?? S.t('default_store'),
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppTheme.darkBrown),
                   ),
                   Container(
@@ -214,7 +215,7 @@ class _OrderHistoryTabState extends State<OrderHistoryTab> {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
-                      order.status.toUpperCase(),
+                      S.orderStatus(order.status).toUpperCase(),
                       style: TextStyle(color: badgeText, fontSize: 11, fontWeight: FontWeight.bold),
                     ),
                   ),
@@ -238,11 +239,11 @@ class _OrderHistoryTabState extends State<OrderHistoryTab> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          order.firstItemName ?? 'Bakpao',
+                          S.productName(order.firstItemName ?? 'Bakpao'),
                           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppTheme.darkBrown),
                         ),
                         Text(
-                          '${order.totalItems} item • ${order.orderNumber}',
+                          '${S.t('item_count', {'count': order.totalItems})} • ${order.orderNumber}',
                           style: const TextStyle(color: AppTheme.textMuted, fontSize: 12),
                         ),
                       ],

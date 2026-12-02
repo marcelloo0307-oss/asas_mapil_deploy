@@ -6,6 +6,8 @@ import '../../services/cart_service.dart';
 import '../../models/product_model.dart';
 import '../../models/category_model.dart';
 import '../../widgets/bakpao_image.dart';
+import '../../widgets/language_toggle.dart';
+import '../../l10n/app_strings.dart';
 import 'product_detail_screen.dart';
 
 class BuyerHomeTab extends StatefulWidget {
@@ -124,26 +126,28 @@ class _BuyerHomeTabState extends State<BuyerHomeTab> {
                             children: [
                               const Icon(Icons.location_on_outlined, size: 14, color: AppTheme.primaryOrange),
                               const SizedBox(width: 4),
-                              Flexible(
-                                child: Text(
-                                  'Dikirim ke: $_shippingAddress',
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    color: AppTheme.textMuted,
-                                    fontWeight: FontWeight.w500,
+                                Flexible(
+                                  child: Text(
+                                    S.t('deliver_to', {'address': _shippingAddress}),
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: AppTheme.textMuted,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
                                 ),
-                              ),
-                              const SizedBox(width: 2),
-                              const Icon(Icons.keyboard_arrow_down_rounded, size: 15, color: AppTheme.textMuted),
-                            ],
-                          ),
-                        ],
+                                const SizedBox(width: 2),
+                                const Icon(Icons.keyboard_arrow_down_rounded, size: 15, color: AppTheme.textMuted),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 8),
+                    const LanguageToggle(compact: true),
+                    const SizedBox(width: 8),
 
                     // Icon Keranjang dengan Badge
                     ListenableBuilder(
@@ -203,7 +207,7 @@ class _BuyerHomeTabState extends State<BuyerHomeTab> {
                     controller: _searchController,
                     onChanged: (val) => setState(() => _searchQuery = val),
                     decoration: InputDecoration(
-                      hintText: 'Cari bakpao cokelat, ayam, pandan...',
+                      hintText: S.t('search_bao_hint'),
                       hintStyle: const TextStyle(color: Color(0xFFAFA295), fontSize: 13),
                       prefixIcon: const Icon(Icons.search_rounded, color: AppTheme.secondaryOrange, size: 22),
                       suffixIcon: _searchQuery.isNotEmpty
@@ -246,9 +250,9 @@ class _BuyerHomeTabState extends State<BuyerHomeTab> {
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(color: const Color(0xFFFFD8B3)),
                               ),
-                              child: const Text(
-                                'HANGAT SETIAP HARI',
-                                style: TextStyle(
+                              child: Text(
+                                S.t('promo_badge'),
+                                style: const TextStyle(
                                   color: AppTheme.darkBrown,
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
@@ -257,9 +261,9 @@ class _BuyerHomeTabState extends State<BuyerHomeTab> {
                               ),
                             ),
                             const SizedBox(height: 10),
-                            const Text(
-                              'Lembutnya bikin\njatuh hati.',
-                              style: TextStyle(
+                            Text(
+                              S.t('promo_title'),
+                              style: const TextStyle(
                                 color: AppTheme.darkBrown,
                                 fontSize: 19,
                                 fontWeight: FontWeight.bold,
@@ -279,9 +283,9 @@ class _BuyerHomeTabState extends State<BuyerHomeTab> {
                                 elevation: 0,
                               ),
                               onPressed: () => _filterCategory('Semua'),
-                              child: const Text(
-                                'Pesan sekarang',
-                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                              child: Text(
+                                S.t('order_now'),
+                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                               ),
                             ),
                           ],
@@ -318,9 +322,9 @@ class _BuyerHomeTabState extends State<BuyerHomeTab> {
                 const SizedBox(height: 24),
 
                 // 4. KATEGORI: "Temukan favoritmu" (Figma Screen 22)
-                const Text(
-                  'Temukan favoritmu',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                Text(
+                  S.t('find_favorite'),
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                 ),
                 const SizedBox(height: 12),
                 SizedBox(
@@ -328,13 +332,13 @@ class _BuyerHomeTabState extends State<BuyerHomeTab> {
                   child: ListView(
                     scrollDirection: Axis.horizontal,
                     children: [
-                      _buildCategoryChip('Semua', 'Semua'),
-                      _buildCategoryChip('cokelat', 'Manis'),
-                      _buildCategoryChip('ayam', 'Gurih'),
-                      _buildCategoryChip('premium', 'Paket hemat'),
+                      _buildCategoryChip('Semua', S.category('Semua')),
+                      _buildCategoryChip('cokelat', S.category('Manis')),
+                      _buildCategoryChip('ayam', S.category('Gurih')),
+                      _buildCategoryChip('premium', S.category('Paket hemat')),
                       ..._categories
                           .where((c) => !['cokelat', 'ayam', 'premium'].contains(c.slug))
-                          .map((c) => _buildCategoryChip(c.slug, c.name)),
+                          .map((c) => _buildCategoryChip(c.slug, S.category(c.name))),
                     ],
                   ),
                 ),
@@ -344,12 +348,12 @@ class _BuyerHomeTabState extends State<BuyerHomeTab> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Paling disukai',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                    Text(
+                      S.t('most_liked'),
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                     ),
                     Text(
-                      '${displayProducts.length} pilihan menu',
+                      S.t('menu_choices', {'count': displayProducts.length}),
                       style: const TextStyle(fontSize: 12, color: AppTheme.textMuted),
                     ),
                   ],
@@ -376,8 +380,8 @@ class _BuyerHomeTabState extends State<BuyerHomeTab> {
                         const SizedBox(height: 10),
                         Text(
                           _searchQuery.isNotEmpty
-                              ? 'Tidak ditemukan bakpao "$_searchQuery"'
-                              : 'Belum ada menu di kategori ini',
+                              ? S.t('not_found_query', {'query': _searchQuery})
+                              : S.t('no_menu_category'),
                           style: const TextStyle(fontWeight: FontWeight.bold, color: AppTheme.darkBrown, fontSize: 13.5),
                         ),
                         if (_searchQuery.isNotEmpty)
@@ -386,7 +390,7 @@ class _BuyerHomeTabState extends State<BuyerHomeTab> {
                               _searchController.clear();
                               setState(() => _searchQuery = '');
                             },
-                            child: const Text('Tampilkan semua menu', style: TextStyle(color: AppTheme.primaryOrange, fontSize: 12.5)),
+                            child: Text(S.t('show_all_menu'), style: const TextStyle(color: AppTheme.primaryOrange, fontSize: 12.5)),
                           ),
                       ],
                     ),
@@ -490,7 +494,7 @@ class _BuyerHomeTabState extends State<BuyerHomeTab> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    product.name,
+                    S.productName(product.name),
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5, color: AppTheme.darkBrown),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -528,7 +532,7 @@ class _BuyerHomeTabState extends State<BuyerHomeTab> {
                             CartService().addToCart(product);
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text('${product.name} dimasukkan ke keranjang!'),
+                                content: Text(S.t('added_to_cart', {'name': S.productName(product.name)})),
                                 duration: const Duration(seconds: 1),
                                 backgroundColor: AppTheme.successGreen,
                               ),

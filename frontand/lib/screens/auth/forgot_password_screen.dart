@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
+import '../../l10n/app_strings.dart';
 import 'reset_password_screen.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
@@ -24,8 +25,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final email = _emailController.text.trim();
     if (email.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Mohon masukkan email Anda.'),
+        SnackBar(
+          content: Text(S.t('enter_your_email')),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -50,7 +51,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(res['message'] ?? 'Email tidak ditemukan.'),
+            content: Text(res['message'] ?? S.t('email_not_found')),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -60,7 +61,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Terjadi error: $e'),
+          content: Text(S.t('error_prefix', {'err': e})),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -97,29 +98,29 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               ),
               const SizedBox(height: 20),
 
-              const Text(
-                'Lupa kata sandi?',
-                style: TextStyle(
+              Text(
+                S.t('forgot_title'),
+                style: const TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
                   color: AppTheme.darkBrown,
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Tenang, kami bantu. Masukkan email yang terhubung dengan akun BakpaoKu.',
-                style: TextStyle(fontSize: 14, color: AppTheme.textMuted, height: 1.45),
+              Text(
+                S.t('forgot_subtitle'),
+                style: const TextStyle(fontSize: 14, color: AppTheme.textMuted, height: 1.45),
               ),
               const SizedBox(height: 28),
 
-              const Text('Email', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+              Text(S.t('email'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
               const SizedBox(height: 8),
               TextField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(
-                  hintText: 'nama@email.com',
-                  prefixIcon: Icon(Icons.mail_outline_rounded, color: AppTheme.secondaryOrange),
+                decoration: InputDecoration(
+                  hintText: S.t('email_hint'),
+                  prefixIcon: const Icon(Icons.mail_outline_rounded, color: AppTheme.secondaryOrange),
                 ),
               ),
               const SizedBox(height: 32),
@@ -140,7 +141,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           height: 22,
                           child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                         )
-                      : const Text('Kirim kode verifikasi', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                      : Text(S.t('send_code'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                 ),
               ),
               const SizedBox(height: 20),
@@ -148,9 +149,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               Center(
                 child: TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text(
-                    'Kembali ke halaman masuk',
-                    style: TextStyle(color: AppTheme.textMuted, fontSize: 13.5, fontWeight: FontWeight.w600),
+                  child: Text(
+                    S.t('back_to_login'),
+                    style: const TextStyle(color: AppTheme.textMuted, fontSize: 13.5, fontWeight: FontWeight.w600),
                   ),
                 ),
               ),

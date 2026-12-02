@@ -4,6 +4,7 @@ import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
 import '../../models/order_model.dart';
 import '../../widgets/bakpao_image.dart';
+import '../../l10n/app_strings.dart';
 import 'seller_order_detail_screen.dart';
 
 class SellerOrdersTab extends StatefulWidget {
@@ -50,11 +51,11 @@ class _SellerOrdersTabState extends State<SellerOrdersTab> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(20, 16, 20, 8),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
               child: Text(
-                'Pesanan masuk',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                S.t('incoming_orders_title'),
+                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
               ),
             ),
 
@@ -87,7 +88,7 @@ class _SellerOrdersTabState extends State<SellerOrdersTab> {
                         ),
                       ),
                       child: Text(
-                        status,
+                        S.orderStatus(status),
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
@@ -121,7 +122,7 @@ class _SellerOrdersTabState extends State<SellerOrdersTab> {
                               ),
                               const SizedBox(height: 16),
                               Text(
-                                'Tidak ada pesanan (${_selectedStatus.toLowerCase()})',
+                                S.t('no_orders_status', {'status': S.orderStatus(_selectedStatus).toLowerCase()}),
                                 style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                               ),
                             ],
@@ -205,7 +206,7 @@ class _SellerOrdersTabState extends State<SellerOrdersTab> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    order.status.toUpperCase(),
+                    S.orderStatus(order.status).toUpperCase(),
                     style: TextStyle(color: badgeText, fontSize: 11, fontWeight: FontWeight.bold),
                   ),
                 ),
@@ -230,14 +231,14 @@ class _SellerOrdersTabState extends State<SellerOrdersTab> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        order.firstItemName ?? 'Bakpao Ayam Spesial',
+                        S.productName(order.firstItemName ?? 'Bakpao Ayam Spesial'),
                         style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppTheme.darkBrown),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        '${order.totalItems} item • ${_currencyFormat.format(order.grandTotal)}',
+                        '${S.t('item_count', {'count': order.totalItems})} • ${_currencyFormat.format(order.grandTotal)}',
                         style: const TextStyle(color: AppTheme.textMuted, fontSize: 12),
                       ),
                     ],
@@ -263,7 +264,7 @@ class _SellerOrdersTabState extends State<SellerOrdersTab> {
                   ).then((_) => _fetchOrders());
                 },
                 child: Text(
-                  order.status == 'menunggu' ? 'Terima & proses pesanan' : 'Lihat detail pesanan',
+                  order.status == 'menunggu' ? S.t('accept_process_order') : S.t('view_order_detail'),
                   style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
                 ),
               ),

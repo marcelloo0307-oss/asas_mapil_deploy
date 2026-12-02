@@ -1,30 +1,45 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:bakpaoku/main.dart';
+import 'package:bakpaoku/services/language_service.dart';
+import 'package:bakpaoku/l10n/app_strings.dart';
+import 'package:bakpaoku/widgets/language_toggle.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const BakpaoKuApp());
+  testWidgets('LanguageToggle switches between English and Indonesian', (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await LanguageService().init();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ListenableBuilder(
+            listenable: LanguageService(),
+            builder: (context, _) => Column(
+              children: [
+                const LanguageToggle(),
+                Text(S.t('get_started')),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    // Default is English
+    expect(find.text('Get Started'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Tap ID chip to switch to Indonesian
+    await tester.tap(find.text('ID'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mulai sekarang'), findsOneWidget);
+
+    // Tap EN chip to switch back to English
+    await tester.tap(find.text('EN'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Get Started'), findsOneWidget);
   });
 }

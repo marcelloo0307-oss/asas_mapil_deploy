@@ -4,6 +4,7 @@ import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
 import '../../models/order_model.dart';
 import '../../widgets/bakpao_image.dart';
+import '../../l10n/app_strings.dart';
 
 class SellerOrderDetailScreen extends StatefulWidget {
   final int orderId;
@@ -50,7 +51,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Status pesanan berhasil diubah menjadi "${nextStatus.toUpperCase()}".'),
+            content: Text(S.t('status_changed', {'status': S.orderStatus(nextStatus).toUpperCase()})),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -59,7 +60,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(res['message'] ?? 'Gagal mengubah status.'),
+            content: Text(res['message'] ?? S.t('status_change_failed')),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -68,7 +69,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
       setState(() => _isUpdating = false);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: $e'), backgroundColor: AppTheme.dangerRed),
+        SnackBar(content: Text(S.t('error_prefix', {'err': e})), backgroundColor: AppTheme.dangerRed),
       );
     }
   }
@@ -85,8 +86,8 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
     if (_order == null) {
       return Scaffold(
         backgroundColor: AppTheme.creamBg,
-        appBar: AppBar(title: const Text('Detail Pesanan')),
-        body: const Center(child: Text('Pesanan tidak ditemukan.')),
+        appBar: AppBar(title: Text(S.t('order_not_found'))),
+        body: Center(child: Text(S.t('order_not_found'))),
       );
     }
 
@@ -119,7 +120,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
     return Scaffold(
       backgroundColor: AppTheme.creamBg,
       appBar: AppBar(
-        title: const Text('Detail pesanan'),
+        title: Text(S.t('view_order_detail')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
           onPressed: () => Navigator.pop(context),
@@ -150,7 +151,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Dipesan pada ${order.createdAt.substring(0, 10)}',
+                        S.t('ordered_on', {'date': order.createdAt.substring(0, 10)}),
                         style: const TextStyle(color: AppTheme.textMuted, fontSize: 12),
                       ),
                     ],
@@ -162,7 +163,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
-                      order.status.toUpperCase(),
+                      S.orderStatus(order.status).toUpperCase(),
                       style: TextStyle(color: badgeText, fontSize: 11, fontWeight: FontWeight.bold),
                     ),
                   ),
@@ -182,19 +183,19 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Row(
+                  Row(
                     children: [
-                      Icon(Icons.person_outline_rounded, size: 20, color: AppTheme.primaryOrange),
-                      SizedBox(width: 8),
+                      const Icon(Icons.person_outline_rounded, size: 20, color: AppTheme.primaryOrange),
+                      const SizedBox(width: 8),
                       Text(
-                        'Informasi Pembeli',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: AppTheme.darkBrown),
+                        S.t('buyer_info'),
+                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: AppTheme.darkBrown),
                       ),
                     ],
                   ),
                   const Divider(color: Color(0xFFF1E3D3), height: 20),
                   Text(
-                    order.buyerName ?? 'Pembeli',
+                    order.buyerName ?? S.t('role_buyer'),
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                   ),
                   const SizedBox(height: 4),
@@ -203,7 +204,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
                     style: const TextStyle(color: AppTheme.textMuted, fontSize: 13),
                   ),
                   const SizedBox(height: 10),
-                  const Text('Alamat Pengiriman:', style: TextStyle(fontSize: 12, color: AppTheme.textMuted)),
+                  Text('${S.t('shipping_address')}:', style: const TextStyle(fontSize: 12, color: AppTheme.textMuted)),
                   const SizedBox(height: 2),
                   Text(
                     order.shippingAddress,
@@ -223,7 +224,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
-                              'Catatan: ${order.notes}',
+                              S.t('notes_prefix', {'notes': order.notes}),
                               style: const TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: AppTheme.darkBrown),
                             ),
                           ),
@@ -247,9 +248,9 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Item Pesanan',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: AppTheme.darkBrown),
+                  Text(
+                    S.t('order_items'),
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: AppTheme.darkBrown),
                   ),
                   const SizedBox(height: 12),
                   if (order.items != null)
@@ -274,7 +275,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    item.productName,
+                                    S.productName(item.productName),
                                     style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
                                   ),
                                   Text(
@@ -296,7 +297,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Subtotal:', style: TextStyle(color: AppTheme.textMuted)),
+                      Text(S.t('subtotal_label'), style: const TextStyle(color: AppTheme.textMuted)),
                       Text(_currencyFormat.format(order.totalAmount)),
                     ],
                   ),
@@ -304,7 +305,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Ongkos Kirim:', style: TextStyle(color: AppTheme.textMuted)),
+                      Text(S.t('shipping_fee'), style: const TextStyle(color: AppTheme.textMuted)),
                       Text(_currencyFormat.format(order.shippingFee)),
                     ],
                   ),
@@ -312,7 +313,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Total Pembayaran:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                      Text(S.t('total_payment'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
                       Text(
                         _currencyFormat.format(order.grandTotal),
                         style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppTheme.primaryOrange),
@@ -335,7 +336,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primaryOrange),
                     onPressed: () => _updateStatus('diproses'),
-                    child: const Text('Terima & Proses Pesanan (Kukus)'),
+                    child: Text(S.t('btn_accept_steam')),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -345,7 +346,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(side: const BorderSide(color: AppTheme.dangerRed)),
                     onPressed: () => _updateStatus('dibatalkan'),
-                    child: const Text('Tolak / Batalkan Pesanan', style: TextStyle(color: AppTheme.dangerRed)),
+                    child: Text(S.t('btn_reject_cancel'), style: const TextStyle(color: AppTheme.dangerRed)),
                   ),
                 ),
               ] else if (order.status == 'diproses') ...[
@@ -355,7 +356,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(backgroundColor: AppTheme.secondaryOrange),
                     onPressed: () => _updateStatus('dikirim'),
-                    child: const Text('Kirim Pesanan ke Kurir'),
+                    child: Text(S.t('btn_ship_courier')),
                   ),
                 ),
               ] else if (order.status == 'dikirim') ...[
@@ -365,7 +366,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(backgroundColor: AppTheme.successGreen),
                     onPressed: () => _updateStatus('selesai'),
-                    child: const Text('Tandai Pesanan Selesai Diterima'),
+                    child: Text(S.t('btn_mark_done')),
                   ),
                 ),
               ] else ...[
@@ -379,7 +380,7 @@ class _SellerOrderDetailScreenState extends State<SellerOrderDetailScreen> {
                   ),
                   child: Center(
                     child: Text(
-                      'Pesanan telah berstatus ${order.status.toUpperCase()}',
+                      S.t('order_already_status', {'status': S.orderStatus(order.status).toUpperCase()}),
                       style: const TextStyle(fontWeight: FontWeight.bold, color: AppTheme.textMuted),
                     ),
                   ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../theme/app_theme.dart';
+import '../../l10n/app_strings.dart';
 import 'order_tracking_screen.dart';
 import 'buyer_main_screen.dart';
 
@@ -44,15 +45,15 @@ class PaymentSuccessScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              const Text(
-                'Yeay, pesanan diterima!',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+              Text(
+                S.t('order_received_title'),
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Pesananmu telah diteruskan ke dapur toko untuk dikukus hangat.',
+              Text(
+                S.t('order_received_desc'),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, color: AppTheme.textMuted, height: 1.4),
+                style: const TextStyle(fontSize: 14, color: AppTheme.textMuted, height: 1.4),
               ),
               const SizedBox(height: 28),
 
@@ -72,7 +73,7 @@ class PaymentSuccessScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Nomor Pesanan:', style: TextStyle(color: AppTheme.textMuted, fontSize: 13)),
+                        Text(S.t('order_number_label'), style: const TextStyle(color: AppTheme.textMuted, fontSize: 13)),
                         Text(orderNumber, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5)),
                       ],
                     ),
@@ -80,15 +81,15 @@ class PaymentSuccessScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Metode Pembayaran:', style: TextStyle(color: AppTheme.textMuted, fontSize: 13)),
-                        const Text('QRIS Instan', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)),
+                        Text(S.t('payment_method_label'), style: const TextStyle(color: AppTheme.textMuted, fontSize: 13)),
+                        Text(S.t('qris_instant'), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)),
                       ],
                     ),
                     const Divider(color: Color(0xFFF1E3D3), height: 20),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Total Pembayaran:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                        Text(S.t('total_payment'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                         Text(
                           currencyFormat.format(grandTotal),
                           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppTheme.primaryOrange),
@@ -113,7 +114,7 @@ class PaymentSuccessScreen extends StatelessWidget {
                       ),
                     );
                   },
-                  child: const Text('Lacak Pesanan'),
+                  child: Text(S.t('track_order')),
                 ),
               ),
               const SizedBox(height: 12),
@@ -132,7 +133,7 @@ class PaymentSuccessScreen extends StatelessWidget {
                       (route) => false,
                     );
                   },
-                  child: const Text('Kembali ke Beranda', style: TextStyle(color: AppTheme.darkBrown, fontWeight: FontWeight.bold)),
+                  child: Text(S.t('back_to_home'), style: const TextStyle(color: AppTheme.darkBrown, fontWeight: FontWeight.bold)),
                 ),
               ),
               const SizedBox(height: 16),

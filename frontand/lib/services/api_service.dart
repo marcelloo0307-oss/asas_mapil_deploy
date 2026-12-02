@@ -13,7 +13,10 @@ class ApiService {
   factory ApiService() => _instance;
   ApiService._internal();
 
+  static const String _envApiUrl = String.fromEnvironment('API_URL', defaultValue: '');
+
   static String get defaultBaseUrl {
+    if (_envApiUrl.isNotEmpty) return _envApiUrl;
     if (kIsWeb) return 'http://localhost:5000';
     try {
       if (Platform.isAndroid) return 'http://10.0.2.2:5000';
@@ -24,8 +27,23 @@ class ApiService {
   String _baseUrl = defaultBaseUrl;
   String get baseUrl => _baseUrl;
 
-  void setBaseUrl(String url) {
-    _baseUrl = url;
+  Future<void> initBaseUrl() async {
+    if (_envApiUrl.isNotEmpty) {
+      _baseUrl = _envApiUrl;
+      return;
+    }
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString('custom_api_base_url');
+    if (saved != null && saved.isNotEmpty) {
+      _baseUrl = saved;
+    }
+  }
+
+  Future<void> setBaseUrl(String url) async {
+    final cleaned = url.trim().replaceAll(RegExp(r'/+$'), '');
+    _baseUrl = cleaned;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('custom_api_base_url', cleaned);
   }
 
   Future<String?> getToken() async {

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
+import '../../l10n/app_strings.dart';
+import '../../widgets/language_toggle.dart';
 import 'login_screen.dart';
 
 class OnboardingScreen extends StatelessWidget {
@@ -15,7 +17,7 @@ class OnboardingScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Top Bar: BakpaoKu & Lewati
+              // Top Bar: BakpaoKu, LanguageToggle & Lewati
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -27,21 +29,27 @@ class OnboardingScreen extends StatelessWidget {
                       color: AppTheme.darkBrown,
                     ),
                   ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => const LoginScreen()),
-                      );
-                    },
-                    child: const Text(
-                      'Lewati',
-                      style: TextStyle(
-                        color: AppTheme.textMuted,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
+                  Row(
+                    children: [
+                      const LanguageToggle(compact: true),
+                      const SizedBox(width: 4),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => const LoginScreen()),
+                          );
+                        },
+                        child: Text(
+                          S.t('skip'),
+                          style: const TextStyle(
+                            color: AppTheme.textMuted,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
-                    ),
+                    ],
                   ),
                 ],
               ),
@@ -73,9 +81,9 @@ class OnboardingScreen extends StatelessWidget {
               const SizedBox(height: 28),
 
               // Teks Deskripsi
-              const Text(
-                'Hangatnya bakpao,\nsedekat genggaman.',
-                style: TextStyle(
+              Text(
+                S.t('onboarding_title'),
+                style: const TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
                   color: AppTheme.darkBrown,
@@ -83,9 +91,9 @@ class OnboardingScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              const Text(
-                'Temukan bakpao favorit dari UMKM lokal. Pesan mudah, nikmati selagi hangat.',
-                style: TextStyle(
+              Text(
+                S.t('onboarding_subtitle'),
+                style: const TextStyle(
                   fontSize: 14,
                   color: AppTheme.textMuted,
                   height: 1.5,
@@ -141,7 +149,7 @@ class OnboardingScreen extends StatelessWidget {
                       MaterialPageRoute(builder: (_) => const LoginScreen()),
                     );
                   },
-                  child: const Text('Mulai sekarang', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                  child: Text(S.t('get_started'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                 ),
               ),
               const SizedBox(height: 12),

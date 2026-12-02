@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
+import '../../l10n/app_strings.dart';
+import '../../widgets/language_toggle.dart';
 import '../seller/seller_main_screen.dart';
 import '../buyer/buyer_main_screen.dart';
 import 'register_screen.dart';
@@ -33,8 +35,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
     if (email.isEmpty || password.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Mohon masukkan email dan password.'),
+        SnackBar(
+          content: Text(S.t('enter_email_password')),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -53,7 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Selamat datang kembali, ${user.name}!'),
+            content: Text(S.t('welcome_back_user', {'name': user.name})),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -75,7 +77,7 @@ class _LoginScreenState extends State<LoginScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(res['message'] ?? 'Login gagal.'),
+            content: Text(res['message'] ?? S.t('login_failed')),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -85,7 +87,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Gagal terhubung ke backend: $e'),
+          content: Text(S.t('backend_connect_error', {'err': e})),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -107,44 +109,50 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 20),
-              IconButton(
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(),
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: AppTheme.darkBrown),
-                onPressed: () => Navigator.maybePop(context),
+              const SizedBox(height: 12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  IconButton(
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(),
+                    icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: AppTheme.darkBrown),
+                    onPressed: () => Navigator.maybePop(context),
+                  ),
+                  const LanguageToggle(compact: true),
+                ],
               ),
               const SizedBox(height: 28),
-              const Text(
-                'Selamat datang lagi!',
-                style: TextStyle(
+              Text(
+                S.t('login_title'),
+                style: const TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
                   color: AppTheme.darkBrown,
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Silakan masuk dengan akun yang sudah terdaftar.',
-                style: TextStyle(fontSize: 14, color: AppTheme.textMuted),
+              Text(
+                S.t('login_subtitle'),
+                style: const TextStyle(fontSize: 14, color: AppTheme.textMuted),
               ),
               const SizedBox(height: 32),
 
               // Email Field
-              const Text('Email', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+              Text(S.t('email'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
               const SizedBox(height: 8),
               TextField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(
-                  hintText: 'nama@email.com',
-                  prefixIcon: Icon(Icons.mail_outline_rounded, color: AppTheme.secondaryOrange),
+                decoration: InputDecoration(
+                  hintText: S.t('email_hint'),
+                  prefixIcon: const Icon(Icons.mail_outline_rounded, color: AppTheme.secondaryOrange),
                 ),
               ),
               const SizedBox(height: 20),
 
               // Password Field
-              const Text('Password', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+              Text(S.t('password'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
               const SizedBox(height: 8),
               TextField(
                 controller: _passwordController,
@@ -180,7 +188,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Text('Ingat saya', style: TextStyle(fontSize: 13, color: AppTheme.darkBrown)),
+                      Text(S.t('remember_me'), style: const TextStyle(fontSize: 13, color: AppTheme.darkBrown)),
                     ],
                   ),
                   TextButton(
@@ -190,9 +198,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         MaterialPageRoute(builder: (_) => const ForgotPasswordScreen()),
                       );
                     },
-                    child: const Text(
-                      'Lupa kata sandi?',
-                      style: TextStyle(color: AppTheme.primaryOrange, fontWeight: FontWeight.w600, fontSize: 13),
+                    child: Text(
+                      S.t('forgot_password_link'),
+                      style: const TextStyle(color: AppTheme.primaryOrange, fontWeight: FontWeight.w600, fontSize: 13),
                     ),
                   ),
                 ],
@@ -211,7 +219,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           height: 22,
                           child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                         )
-                      : const Text('Masuk'),
+                      : Text(S.t('sign_in')),
                 ),
               ),
 
@@ -228,13 +236,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Row(
+                    Row(
                       children: [
-                        Icon(Icons.flash_on_rounded, size: 18, color: AppTheme.primaryOrange),
-                        SizedBox(width: 6),
+                        const Icon(Icons.flash_on_rounded, size: 18, color: AppTheme.primaryOrange),
+                        const SizedBox(width: 6),
                         Text(
-                          'Uji Coba Cepat (Akun Ujian):',
-                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                          S.t('quick_demo_title'),
+                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                         ),
                       ],
                     ),
@@ -249,7 +257,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               padding: const EdgeInsets.symmetric(vertical: 8),
                             ),
                             onPressed: () => _fillDemo('penjual@bakpaoku.com', 'password123'),
-                            child: const Text('Penjual (Bu Sari)', style: TextStyle(fontSize: 12, color: AppTheme.primaryOrange)),
+                            child: Text(S.t('demo_seller'), style: const TextStyle(fontSize: 12, color: AppTheme.primaryOrange)),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -261,7 +269,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               padding: const EdgeInsets.symmetric(vertical: 8),
                             ),
                             onPressed: () => _fillDemo('pembeli@bakpaoku.com', 'password123'),
-                            child: const Text('Pembeli (Rani)', style: TextStyle(fontSize: 12, color: AppTheme.secondaryOrange)),
+                            child: Text(S.t('demo_buyer'), style: const TextStyle(fontSize: 12, color: AppTheme.secondaryOrange)),
                           ),
                         ),
                       ],
@@ -274,7 +282,7 @@ class _LoginScreenState extends State<LoginScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('Belum punya akun? ', style: TextStyle(color: AppTheme.textMuted)),
+                  Text(S.t('no_account_yet'), style: const TextStyle(color: AppTheme.textMuted)),
                   GestureDetector(
                     onTap: () {
                       Navigator.push(
@@ -282,9 +290,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         MaterialPageRoute(builder: (_) => const RegisterScreen()),
                       );
                     },
-                    child: const Text(
-                      'Daftar Sekarang',
-                      style: TextStyle(
+                    child: Text(
+                      S.t('register_now'),
+                      style: const TextStyle(
                         color: AppTheme.primaryOrange,
                         fontWeight: FontWeight.bold,
                       ),

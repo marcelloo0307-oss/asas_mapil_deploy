@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import '../../theme/app_theme.dart';
 import '../../services/cart_service.dart';
 import '../../services/api_service.dart';
+import '../../l10n/app_strings.dart';
 import 'payment_success_screen.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -64,8 +65,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
     if (address.isEmpty || recipient.isEmpty || phone.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Nama penerima, nomor HP, dan alamat wajib diisi.'),
+        SnackBar(
+          content: Text(S.t('checkout_validation')),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -75,7 +76,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final cartService = CartService();
     if (cartService.items.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Keranjang belanja kosong!'), backgroundColor: AppTheme.dangerRed),
+        SnackBar(content: Text(S.t('cart_is_empty_err')), backgroundColor: AppTheme.dangerRed),
       );
       return;
     }
@@ -120,7 +121,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(res['message'] ?? 'Gagal membuat pesanan.'),
+            content: Text(res['message'] ?? S.t('order_failed')),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -129,7 +130,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       setState(() => _isLoading = false);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Terjadi error: $e'), backgroundColor: AppTheme.dangerRed),
+        SnackBar(content: Text(S.t('error_prefix', {'err': e})), backgroundColor: AppTheme.dangerRed),
       );
     }
   }
@@ -142,7 +143,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return Scaffold(
       backgroundColor: AppTheme.creamBg,
       appBar: AppBar(
-        title: const Text('Checkout'),
+        title: Text(S.t('checkout')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
           onPressed: () => Navigator.pop(context),
@@ -164,18 +165,18 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Row(
+                  Row(
                     children: [
-                      Icon(Icons.location_on_outlined, color: AppTheme.primaryOrange, size: 20),
-                      SizedBox(width: 8),
-                      Text('Alamat Pengiriman', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                      const Icon(Icons.location_on_outlined, color: AppTheme.primaryOrange, size: 20),
+                      const SizedBox(width: 8),
+                      Text(S.t('shipping_address'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
                     ],
                   ),
                   const Divider(color: Color(0xFFF1E3D3), height: 20),
                   TextField(
                     controller: _recipientController,
-                    decoration: const InputDecoration(
-                      labelText: 'Nama Penerima',
+                    decoration: InputDecoration(
+                      labelText: S.t('recipient_name'),
                       isDense: true,
                     ),
                   ),
@@ -183,8 +184,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   TextField(
                     controller: _phoneController,
                     keyboardType: TextInputType.phone,
-                    decoration: const InputDecoration(
-                      labelText: 'No. Handphone',
+                    decoration: InputDecoration(
+                      labelText: S.t('mobile_number'),
                       isDense: true,
                     ),
                   ),
@@ -192,8 +193,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   TextField(
                     controller: _addressController,
                     maxLines: 2,
-                    decoration: const InputDecoration(
-                      labelText: 'Alamat Lengkap',
+                    decoration: InputDecoration(
+                      labelText: S.t('full_address'),
                       isDense: true,
                     ),
                   ),
@@ -213,7 +214,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Daftar Bakpao', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                  Text(S.t('bao_list'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
                   const SizedBox(height: 12),
                   ...items.map((item) {
                     return Padding(
@@ -223,7 +224,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         children: [
                           Expanded(
                             child: Text(
-                              '${item.quantity}x ${item.product.name}',
+                              '${item.quantity}x ${S.productName(item.product.name)}',
                               style: const TextStyle(fontSize: 13.5, color: AppTheme.darkBrown),
                             ),
                           ),
@@ -238,8 +239,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   const SizedBox(height: 6),
                   TextField(
                     controller: _notesController,
-                    decoration: const InputDecoration(
-                      hintText: 'Catatan untuk penjual (misal: bungkus terpisah)',
+                    decoration: InputDecoration(
+                      hintText: S.t('seller_notes_hint'),
                       isDense: true,
                     ),
                   ),
@@ -259,11 +260,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Metode Pembayaran', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                  Text(S.t('payment_method'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
                   const SizedBox(height: 12),
-                  _buildPaymentRadio('qris', 'QRIS (Semua E-Wallet / Mobile Banking)', Icons.qr_code_scanner_rounded),
-                  _buildPaymentRadio('transfer', 'Transfer Bank Otomatis', Icons.account_balance_rounded),
-                  _buildPaymentRadio('tunai', 'Bayar Tunai saat Terima (COD)', Icons.payments_outlined),
+                  _buildPaymentRadio('qris', S.t('pay_qris'), Icons.qr_code_scanner_rounded),
+                  _buildPaymentRadio('transfer', S.t('pay_transfer'), Icons.account_balance_rounded),
+                  _buildPaymentRadio('tunai', S.t('pay_cod'), Icons.payments_outlined),
                 ],
               ),
             ),
@@ -282,7 +283,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Total Produk:', style: TextStyle(color: AppTheme.textMuted)),
+                      Text(S.t('products_total'), style: const TextStyle(color: AppTheme.textMuted)),
                       Text(_currencyFormat.format(cartService.subtotal)),
                     ],
                   ),
@@ -290,7 +291,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Ongkos Kirim:', style: TextStyle(color: AppTheme.textMuted)),
+                      Text(S.t('shipping_fee'), style: const TextStyle(color: AppTheme.textMuted)),
                       Text(_currencyFormat.format(cartService.shippingFee)),
                     ],
                   ),
@@ -298,7 +299,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Total Tagihan:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                      Text(S.t('grand_total'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
                       Text(
                         _currencyFormat.format(cartService.grandTotal),
                         style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17, color: AppTheme.primaryOrange),
@@ -318,7 +319,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 onPressed: _isLoading ? null : _processCheckout,
                 child: _isLoading
                     ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                    : const Text('Bayar Sekarang'),
+                    : Text(S.t('pay_now')),
               ),
             ),
             const SizedBox(height: 24),

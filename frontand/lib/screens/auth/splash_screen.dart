@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
+import '../../l10n/app_strings.dart';
+import '../../widgets/language_toggle.dart';
 import '../seller/seller_main_screen.dart';
 import '../buyer/buyer_main_screen.dart';
 import 'onboarding_screen.dart';
@@ -55,7 +57,11 @@ class _SplashScreenState extends State<SplashScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20),
           child: Column(
             children: [
-              const SizedBox(height: 16),
+              const Align(
+                alignment: Alignment.centerRight,
+                child: LanguageToggle(compact: true),
+              ),
+              const SizedBox(height: 8),
               // Pill Label (Figma 01)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
@@ -64,9 +70,9 @@ class _SplashScreenState extends State<SplashScreen> {
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: const Color(0xFFEAD8C0)),
                 ),
-                child: const Text(
-                  'DIBUAT HANGAT, DINIKMATI PAS',
-                  style: TextStyle(
+                child: Text(
+                  S.t('splash_badge'),
+                  style: const TextStyle(
                     fontSize: 10.5,
                     fontWeight: FontWeight.bold,
                     color: AppTheme.brown,
@@ -112,10 +118,10 @@ class _SplashScreenState extends State<SplashScreen> {
               const Spacer(),
 
               // Judul & Tagline Bawah
-              const Text(
-                'Bakpao Hangat,\nKebahagiaan di Setiap\nGigitan',
+              Text(
+                S.t('splash_title'),
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: AppTheme.darkBrown,
@@ -123,10 +129,10 @@ class _SplashScreenState extends State<SplashScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Kelezatan lokal, kini di genggaman.',
+              Text(
+                S.t('splash_subtitle'),
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 13.5,
                   color: AppTheme.textMuted,
                 ),
@@ -148,7 +154,7 @@ class _SplashScreenState extends State<SplashScreen> {
                       MaterialPageRoute(builder: (_) => const OnboardingScreen()),
                     );
                   },
-                  child: const Text('Mulai sekarang', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                  child: Text(S.t('get_started'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                 ),
               ),
               const SizedBox(height: 12),

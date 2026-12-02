@@ -1,10 +1,19 @@
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 
-const uploadDir = path.join(__dirname, '..', 'uploads', 'products');
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
+// Di Vercel Serverless, direktori proyek bersifat read-only; gunakan /tmp agar tidak crash
+const uploadDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'uploads', 'products')
+  : path.join(__dirname, '..', 'uploads', 'products');
+
+try {
+  if (!fs.existsSync(uploadDir)) {
+    fs.mkdirSync(uploadDir, { recursive: true });
+  }
+} catch (err) {
+  console.warn('⚠️ Tidak dapat membuat folder upload:', err.message);
 }
 
 const storage = multer.diskStorage({

@@ -3,6 +3,8 @@ import 'package:intl/intl.dart';
 import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
 import '../../widgets/bakpao_image.dart';
+import '../../widgets/language_toggle.dart';
+import '../../l10n/app_strings.dart';
 import 'add_edit_product_screen.dart';
 import 'seller_order_detail_screen.dart';
 
@@ -80,19 +82,25 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Halo, ${store['name'] ?? "Bu Rina"}!',
+                      S.t('hello_store', {'name': store['name'] ?? 'Bu Rina'}),
                       style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                     ),
                   ],
                 ),
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: const Color(0xFFF1E3D3)),
-                  ),
-                  child: const Icon(Icons.notifications_none_rounded, color: AppTheme.darkBrown),
+                Row(
+                  children: [
+                    const LanguageToggle(compact: true),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: const Color(0xFFF1E3D3)),
+                      ),
+                      child: const Icon(Icons.notifications_none_rounded, color: AppTheme.darkBrown),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -120,9 +128,9 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Pendapatan bulan ini',
-                    style: TextStyle(color: Color(0xFFF1E3D3), fontSize: 13, fontWeight: FontWeight.w500),
+                  Text(
+                    S.t('monthly_revenue'),
+                    style: const TextStyle(color: Color(0xFFF1E3D3), fontSize: 13, fontWeight: FontWeight.w500),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -152,7 +160,7 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text('$totalOrders', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),
-                                  const Text('Pesanan masuk', style: TextStyle(color: Color(0xFFF1E3D3), fontSize: 11)),
+                                  Text(S.t('incoming_orders'), style: const TextStyle(color: Color(0xFFF1E3D3), fontSize: 11)),
                                 ],
                               ),
                             ],
@@ -175,7 +183,7 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text('$totalProducts', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),
-                                  const Text('Produk aktif', style: TextStyle(color: Color(0xFFF1E3D3), fontSize: 11)),
+                                  Text(S.t('active_products'), style: const TextStyle(color: Color(0xFFF1E3D3), fontSize: 11)),
                                 ],
                               ),
                             ],
@@ -190,9 +198,9 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
             const SizedBox(height: 24),
 
             // Kelola Toko: + Tambah produk baru (Figma 20)
-            const Text(
-              'Kelola toko',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+            Text(
+              S.t('manage_store'),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
             ),
             const SizedBox(height: 12),
             SizedBox(
@@ -204,7 +212,7 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
                 ),
                 icon: const Icon(Icons.add_rounded, color: Colors.white),
-                label: const Text('+ Tambah produk baru', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
+                label: Text(S.t('add_new_product'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
                 onPressed: () {
                   Navigator.push(
                     context,
@@ -224,13 +232,13 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
                 border: Border.all(color: const Color(0xFFFFEEBA)),
               ),
               child: Row(
-                children: const [
-                  Icon(Icons.warning_amber_rounded, color: Color(0xFF856404), size: 22),
-                  SizedBox(width: 12),
+                children: [
+                  const Icon(Icons.warning_amber_rounded, color: Color(0xFF856404), size: 22),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'Stok mulai menipis: Bakpao Pandan tersisa 5 buah',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF856404), fontWeight: FontWeight.w600),
+                      S.t('low_stock_warning'),
+                      style: const TextStyle(fontSize: 13, color: Color(0xFF856404), fontWeight: FontWeight.w600),
                     ),
                   ),
                 ],
@@ -242,13 +250,13 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Perlu diproses',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                Text(
+                  S.t('needs_processing'),
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                 ),
                 TextButton(
                   onPressed: widget.onNavigateToOrders,
-                  child: const Text('Lihat semua', style: TextStyle(color: AppTheme.primaryOrange, fontWeight: FontWeight.bold, fontSize: 13)),
+                  child: Text(S.t('see_all'), style: const TextStyle(color: AppTheme.primaryOrange, fontWeight: FontWeight.bold, fontSize: 13)),
                 ),
               ],
             ),
@@ -263,11 +271,11 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
                   borderRadius: BorderRadius.circular(18),
                   border: Border.all(color: const Color(0xFFF1E3D3)),
                 ),
-                child: const Column(
+                child: Column(
                   children: [
-                    Icon(Icons.inbox_outlined, size: 40, color: Color(0xFFC7B7A3)),
-                    SizedBox(height: 8),
-                    Text('Tidak ada pesanan yang perlu diproses', style: TextStyle(color: AppTheme.textMuted, fontSize: 13)),
+                    const Icon(Icons.inbox_outlined, size: 40, color: Color(0xFFC7B7A3)),
+                    const SizedBox(height: 8),
+                    Text(S.t('no_orders_to_process'), style: const TextStyle(color: AppTheme.textMuted, fontSize: 13)),
                   ],
                 ),
               )
@@ -308,9 +316,9 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
                   color: const Color(0xFFFFF3CD),
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: const Text(
-                  'BARU',
-                  style: TextStyle(color: Color(0xFF856404), fontSize: 10, fontWeight: FontWeight.bold),
+                child: Text(
+                  S.t('badge_new'),
+                  style: const TextStyle(color: Color(0xFF856404), fontSize: 10, fontWeight: FontWeight.bold),
                 ),
               ),
             ],
@@ -333,7 +341,7 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      order['first_item_name'] ?? 'Bakpao Ayam Spesial',
+                      S.productName(order['first_item_name'] ?? 'Bakpao Ayam Spesial'),
                       style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5),
                     ),
                     Builder(
@@ -341,7 +349,7 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
                         final orderTotalItems = int.tryParse(order['total_items']?.toString() ?? '2') ?? 2;
                         final orderGrandTotal = double.tryParse(order['grand_total']?.toString() ?? '30000') ?? 30000.0;
                         return Text(
-                          '$orderTotalItems item • ${_currencyFormat.format(orderGrandTotal)}',
+                          '${S.t('item_count', {'count': orderTotalItems})} • ${_currencyFormat.format(orderGrandTotal)}',
                           style: const TextStyle(fontSize: 12, color: AppTheme.textMuted),
                         );
                       },
@@ -368,7 +376,7 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
                   ),
                 ).then((_) => _fetchDashboard());
               },
-              child: const Text('Terima & proses pesanan', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+              child: Text(S.t('accept_process_order'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
             ),
           ),
         ],

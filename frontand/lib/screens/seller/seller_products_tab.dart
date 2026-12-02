@@ -4,6 +4,7 @@ import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
 import '../../models/product_model.dart';
 import '../../widgets/bakpao_image.dart';
+import '../../l10n/app_strings.dart';
 import 'add_edit_product_screen.dart';
 
 class SellerProductsTab extends StatefulWidget {
@@ -65,13 +66,13 @@ class _SellerProductsTabState extends State<SellerProductsTab> {
               child: const Icon(Icons.delete_outline_rounded, color: AppTheme.dangerRed, size: 36),
             ),
             const SizedBox(height: 18),
-            const Text(
-              'Hapus produk ini?',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+            Text(
+              S.t('delete_product_title'),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
             ),
             const SizedBox(height: 8),
             Text(
-              'Produk "${product.name}" akan dihapus permanen dari tokomu.',
+              S.t('delete_product_desc', {'name': S.productName(product.name)}),
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 13, color: AppTheme.textMuted, height: 1.4),
             ),
@@ -85,7 +86,7 @@ class _SellerProductsTabState extends State<SellerProductsTab> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Ya, Hapus Produk', style: TextStyle(fontWeight: FontWeight.bold)),
+                child: Text(S.t('yes_delete_product'), style: const TextStyle(fontWeight: FontWeight.bold)),
               ),
             ),
             const SizedBox(height: 10),
@@ -94,7 +95,7 @@ class _SellerProductsTabState extends State<SellerProductsTab> {
               height: 46,
               child: TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Batal', style: TextStyle(color: AppTheme.textMuted, fontWeight: FontWeight.w600)),
+                child: Text(S.t('cancel'), style: const TextStyle(color: AppTheme.textMuted, fontWeight: FontWeight.w600)),
               ),
             ),
           ],
@@ -108,8 +109,8 @@ class _SellerProductsTabState extends State<SellerProductsTab> {
         if (!mounted) return;
         if (res['success'] == true) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Produk berhasil dihapus.'),
+            SnackBar(
+              content: Text(S.t('product_deleted')),
               backgroundColor: AppTheme.successGreen,
             ),
           );
@@ -117,7 +118,7 @@ class _SellerProductsTabState extends State<SellerProductsTab> {
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(res['message'] ?? 'Gagal menghapus produk.'),
+              content: Text(res['message'] ?? S.t('product_delete_failed')),
               backgroundColor: AppTheme.dangerRed,
             ),
           );
@@ -126,7 +127,7 @@ class _SellerProductsTabState extends State<SellerProductsTab> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Terjadi error: $e'),
+            content: Text(S.t('error_prefix', {'err': e})),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -151,13 +152,13 @@ class _SellerProductsTabState extends State<SellerProductsTab> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Produk saya',
-                        style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                      Text(
+                        S.t('my_products'),
+                        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Kelola ${_products.length} produk milik tokomu',
+                        S.t('manage_n_products', {'count': _products.length}),
                         style: const TextStyle(fontSize: 12.5, color: AppTheme.textMuted),
                       ),
                     ],
@@ -169,7 +170,7 @@ class _SellerProductsTabState extends State<SellerProductsTab> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                     ),
                     icon: const Icon(Icons.add_rounded, size: 18),
-                    label: const Text('Tambah', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+                    label: Text(S.t('add_btn'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
                     onPressed: () {
                       Navigator.push(
                         context,
@@ -186,11 +187,11 @@ class _SellerProductsTabState extends State<SellerProductsTab> {
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               child: Row(
                 children: [
-                  _buildFilterChip('semua', 'Semua'),
+                  _buildFilterChip('semua', S.t('filter_all')),
                   const SizedBox(width: 8),
-                  _buildFilterChip('aktif', 'Aktif'),
+                  _buildFilterChip('aktif', S.t('filter_active')),
                   const SizedBox(width: 8),
-                  _buildFilterChip('habis', 'Habis'),
+                  _buildFilterChip('habis', S.t('filter_out')),
                 ],
               ),
             ),
@@ -213,14 +214,14 @@ class _SellerProductsTabState extends State<SellerProductsTab> {
                                 child: const Icon(Icons.bakery_dining_rounded, size: 50, color: AppTheme.secondaryOrange),
                               ),
                               const SizedBox(height: 16),
-                              const Text(
-                                'Belum ada produk di etalase',
-                                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                              Text(
+                                S.t('no_products_yet'),
+                                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                               ),
                               const SizedBox(height: 6),
-                              const Text(
-                                'Tekan tombol Tambah untuk membuat menu baru.',
-                                style: TextStyle(fontSize: 13, color: AppTheme.textMuted),
+                              Text(
+                                S.t('tap_add_product'),
+                                style: const TextStyle(fontSize: 13, color: AppTheme.textMuted),
                               ),
                             ],
                           ),
@@ -310,7 +311,7 @@ class _SellerProductsTabState extends State<SellerProductsTab> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  product.name,
+                  S.productName(product.name),
                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: AppTheme.darkBrown),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -334,7 +335,7 @@ class _SellerProductsTabState extends State<SellerProductsTab> {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
-                        isOut ? 'Habis' : 'Stok: ${product.stock} buah',
+                        isOut ? S.t('filter_out') : S.t('stock_left', {'stock': product.stock}),
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,

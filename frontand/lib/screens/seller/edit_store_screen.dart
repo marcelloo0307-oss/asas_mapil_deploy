@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
 import '../../models/user_model.dart';
+import '../../l10n/app_strings.dart';
 
 class EditStoreScreen extends StatefulWidget {
   final StoreModel store;
@@ -44,7 +45,7 @@ class _EditStoreScreenState extends State<EditStoreScreen> {
     final name = _nameController.text.trim();
     if (name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Nama toko tidak boleh kosong!'), backgroundColor: AppTheme.dangerRed),
+        SnackBar(content: Text(S.t('store_name_empty')), backgroundColor: AppTheme.dangerRed),
       );
       return;
     }
@@ -65,20 +66,20 @@ class _EditStoreScreenState extends State<EditStoreScreen> {
       if (res['success'] == true) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Pengaturan toko berhasil disimpan!'), backgroundColor: AppTheme.successGreen),
+          SnackBar(content: Text(S.t('store_saved')), backgroundColor: AppTheme.successGreen),
         );
         Navigator.pop(context);
       } else {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(res['message'] ?? 'Gagal menyimpan.'), backgroundColor: AppTheme.dangerRed),
+          SnackBar(content: Text(res['message'] ?? S.t('store_save_failed')), backgroundColor: AppTheme.dangerRed),
         );
       }
     } catch (e) {
       setState(() => _isLoading = false);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: $e'), backgroundColor: AppTheme.dangerRed),
+        SnackBar(content: Text(S.t('error_prefix', {'err': e})), backgroundColor: AppTheme.dangerRed),
       );
     }
   }
@@ -88,7 +89,7 @@ class _EditStoreScreenState extends State<EditStoreScreen> {
     return Scaffold(
       backgroundColor: AppTheme.creamBg,
       appBar: AppBar(
-        title: const Text('Pengaturan toko'),
+        title: Text(S.t('store_settings')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
           onPressed: () => Navigator.pop(context),
@@ -138,9 +139,9 @@ class _EditStoreScreenState extends State<EditStoreScreen> {
                           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
                         ),
                         const SizedBox(height: 3),
-                        const Text(
-                          'Toko terverifikasi • Bandung',
-                          style: TextStyle(color: Color(0xFFF1E3D3), fontSize: 12),
+                        Text(
+                          '${S.t('verified_store')} • Bandung',
+                          style: const TextStyle(color: Color(0xFFF1E3D3), fontSize: 12),
                         ),
                       ],
                     ),
@@ -151,7 +152,7 @@ class _EditStoreScreenState extends State<EditStoreScreen> {
             const SizedBox(height: 24),
 
             // Form Inputs (Figma 30)
-            const Text('Nama toko', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+            Text(S.t('store_name'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
             const SizedBox(height: 6),
             TextField(
               controller: _nameController,
@@ -160,7 +161,7 @@ class _EditStoreScreenState extends State<EditStoreScreen> {
             ),
             const SizedBox(height: 16),
 
-            const Text('Nomor telepon toko', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+            Text(S.t('store_phone'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
             const SizedBox(height: 6),
             TextField(
               controller: _phoneController,
@@ -169,7 +170,7 @@ class _EditStoreScreenState extends State<EditStoreScreen> {
             ),
             const SizedBox(height: 16),
 
-            const Text('Alamat toko', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+            Text(S.t('store_address'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
             const SizedBox(height: 6),
             TextField(
               controller: _addressController,
@@ -178,7 +179,7 @@ class _EditStoreScreenState extends State<EditStoreScreen> {
             ),
             const SizedBox(height: 16),
 
-            const Text('Jam operasional', style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
+            Text(S.t('store_hours'), style: const TextStyle(fontWeight: FontWeight.w600, color: AppTheme.darkBrown)),
             const SizedBox(height: 6),
             TextField(
               controller: _sloganController,
@@ -200,10 +201,10 @@ class _EditStoreScreenState extends State<EditStoreScreen> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Status toko', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                      Text(S.t('store_status'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                       const SizedBox(height: 2),
                       Text(
-                        _isOpen ? 'Terima pesanan dari pembeli' : 'Tutup sementara',
+                        _isOpen ? S.t('accepting_orders') : S.t('temporarily_closed'),
                         style: const TextStyle(fontSize: 12, color: AppTheme.textMuted),
                       ),
                     ],
@@ -230,7 +231,7 @@ class _EditStoreScreenState extends State<EditStoreScreen> {
                 onPressed: _isLoading ? null : _handleSave,
                 child: _isLoading
                     ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                    : const Text('Simpan pengaturan', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                    : Text(S.t('save_settings'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
               ),
             ),
             const SizedBox(height: 24),

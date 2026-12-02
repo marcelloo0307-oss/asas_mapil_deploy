@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
+import '../../l10n/app_strings.dart';
 import 'login_screen.dart';
 
 class PasswordUpdatedScreen extends StatelessWidget {
@@ -32,19 +33,19 @@ class PasswordUpdatedScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 28),
-              const Text(
-                'Password diperbarui!',
-                style: TextStyle(
+              Text(
+                S.t('password_updated_title'),
+                style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: AppTheme.darkBrown,
                 ),
               ),
               const SizedBox(height: 12),
-              const Text(
-                'Password akunmu telah berhasil diubah. Silakan masuk kembali dengan password baru.',
+              Text(
+                S.t('password_updated_desc'),
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 14,
                   color: AppTheme.textMuted,
                   height: 1.5,
@@ -62,7 +63,7 @@ class PasswordUpdatedScreen extends StatelessWidget {
                       (route) => false,
                     );
                   },
-                  child: const Text('Kembali Masuk'),
+                  child: Text(S.t('back_to_sign_in')),
                 ),
               ),
               const SizedBox(height: 20),

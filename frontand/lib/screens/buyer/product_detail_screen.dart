@@ -5,6 +5,7 @@ import '../../services/api_service.dart';
 import '../../services/cart_service.dart';
 import '../../models/product_model.dart';
 import '../../widgets/bakpao_image.dart';
+import '../../l10n/app_strings.dart';
 import 'cart_screen.dart';
 
 class ProductDetailScreen extends StatefulWidget {
@@ -54,8 +55,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     if (_product == null) {
       return Scaffold(
         backgroundColor: AppTheme.creamBg,
-        appBar: AppBar(title: const Text('Detail Produk')),
-        body: const Center(child: Text('Produk tidak ditemukan.')),
+        appBar: AppBar(title: Text(S.t('product_detail'))),
+        body: Center(child: Text(S.t('product_not_found'))),
       );
     }
 
@@ -103,7 +104,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
-                              product.categoryName ?? 'Menu Pilihan',
+                              S.category(product.categoryName),
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
@@ -118,7 +119,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
-                              product.stock > 0 ? 'Stok: ${product.stock} buah' : 'Stok Habis',
+                              product.stock > 0 ? S.t('stock_left', {'stock': product.stock}) : S.t('out_of_stock'),
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
@@ -130,7 +131,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        product.name,
+                        S.productName(product.name),
                         style: const TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -149,19 +150,19 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       const SizedBox(height: 8),
                       // Rating & Terjual (Figma 23)
                       Row(
-                        children: const [
-                          Icon(Icons.star_rounded, size: 18, color: Color(0xFFF4A261)),
-                          SizedBox(width: 4),
+                        children: [
+                          const Icon(Icons.star_rounded, size: 18, color: Color(0xFFF4A261)),
+                          const SizedBox(width: 4),
                           Text(
-                            '4.9 (120 ulasan)',
-                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppTheme.darkBrown),
+                            S.t('rating_reviews'),
+                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppTheme.darkBrown),
                           ),
-                          SizedBox(width: 8),
-                          Text('•', style: TextStyle(color: AppTheme.textMuted)),
-                          SizedBox(width: 8),
+                          const SizedBox(width: 8),
+                          const Text('•', style: TextStyle(color: AppTheme.textMuted)),
+                          const SizedBox(width: 8),
                           Text(
-                            'Terjual 250+',
-                            style: TextStyle(fontSize: 13, color: AppTheme.textMuted, fontWeight: FontWeight.w500),
+                            S.t('sold_count'),
+                            style: const TextStyle(fontSize: 13, color: AppTheme.textMuted, fontWeight: FontWeight.w500),
                           ),
                         ],
                       ),
@@ -197,7 +198,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
-                                    product.storeAddress ?? 'Bandung • Buka setiap hari',
+                                    product.storeAddress ?? 'Bandung • ${S.t('store_open_daily')}',
                                     style: const TextStyle(fontSize: 12, color: AppTheme.textMuted),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
@@ -211,14 +212,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       const SizedBox(height: 20),
 
                       // Deskripsi (Figma 23)
-                      const Text(
-                        'Deskripsi produk',
-                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                      Text(
+                        S.t('product_description'),
+                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        product.description ??
-                            'Lembut di luar, isian lezat melimpah di dalam. Dikukus segar setiap hari dari resep turun-temurun tanpa bahan pengawet.',
+                        S.productDesc(product.description),
                         style: const TextStyle(fontSize: 13.5, color: AppTheme.textDark, height: 1.6),
                       ),
                       const SizedBox(height: 24),
@@ -227,9 +227,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
-                            'Jumlah pesanan',
-                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                          Text(
+                            S.t('order_quantity'),
+                            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                           ),
                           Container(
                             decoration: BoxDecoration(
@@ -336,17 +336,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
                     ),
                     icon: const Icon(Icons.shopping_bag_outlined, color: Colors.white, size: 20),
-                    label: const Text('+ Keranjang', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                    label: Text(S.t('add_to_cart'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                     onPressed: product.stock <= 0
                         ? null
                         : () {
                             CartService().addToCart(product, quantity: _quantity);
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text('$_quantity x ${product.name} dimasukkan ke keranjang!'),
+                                content: Text(S.t('qty_added_to_cart', {'qty': _quantity, 'name': S.productName(product.name)})),
                                 backgroundColor: AppTheme.successGreen,
                                 action: SnackBarAction(
-                                  label: 'Lihat Keranjang',
+                                  label: S.t('view_cart'),
                                   textColor: Colors.white,
                                   onPressed: () {
                                     Navigator.push(

@@ -10,11 +10,21 @@ async function runMigration() {
   console.log('🔄 Memulai Migrasi Database BakpaoKu...');
   console.log('==================================================');
 
-  const host = process.env.DB_HOST || 'localhost';
-  const port = Number(process.env.DB_PORT) || 3306;
-  const user = process.env.DB_USER || 'root';
-  const password = process.env.DB_PASSWORD || 'Cello_12345';
-  const database = process.env.DB_NAME || 'bakpaoku_db';
+  const dbUri = process.env.DATABASE_URL || process.env.DB_URI;
+  let host = process.env.DB_HOST || 'localhost';
+  let port = Number(process.env.DB_PORT) || 3306;
+  let user = process.env.DB_USER || 'root';
+  let password = process.env.DB_PASSWORD || 'Cello_12345';
+  let database = process.env.DB_NAME || 'bakpaoku_db';
+
+  if (dbUri) {
+    const parsed = new URL(dbUri);
+    host = parsed.hostname;
+    port = Number(parsed.port) || 3306;
+    user = decodeURIComponent(parsed.username);
+    password = decodeURIComponent(parsed.password);
+    database = parsed.pathname.replace(/^\//, '') || 'defaultdb';
+  }
 
   const isAiven = host.includes('aivencloud.com') || process.env.DB_SSL === 'true';
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../services/cart_service.dart';
+import '../../l10n/app_strings.dart';
 import 'buyer_home_tab.dart';
 import 'buyer_explore_tab.dart';
 import 'cart_screen.dart';
@@ -80,15 +81,15 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
               type: BottomNavigationBarType.fixed,
               elevation: 0,
               items: [
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.home_outlined),
-                  activeIcon: Icon(Icons.home_rounded),
-                  label: 'Beranda',
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.home_outlined),
+                  activeIcon: const Icon(Icons.home_rounded),
+                  label: S.t('nav_home'),
                 ),
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.explore_outlined),
-                  activeIcon: Icon(Icons.explore_rounded),
-                  label: 'Jelajahi',
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.explore_outlined),
+                  activeIcon: const Icon(Icons.explore_rounded),
+                  label: S.t('nav_explore'),
                 ),
                 BottomNavigationBarItem(
                   icon: Badge(
@@ -103,17 +104,17 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
                     backgroundColor: AppTheme.primaryOrange,
                     child: const Icon(Icons.shopping_bag_rounded),
                   ),
-                  label: 'Keranjang',
+                  label: S.t('nav_cart'),
                 ),
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.receipt_long_outlined),
-                  activeIcon: Icon(Icons.receipt_long_rounded),
-                  label: 'Pesanan',
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.receipt_long_outlined),
+                  activeIcon: const Icon(Icons.receipt_long_rounded),
+                  label: S.t('nav_orders'),
                 ),
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.person_outline_rounded),
-                  activeIcon: Icon(Icons.person_rounded),
-                  label: 'Profil',
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.person_outline_rounded),
+                  activeIcon: const Icon(Icons.person_rounded),
+                  label: S.t('nav_profile'),
                 ),
               ],
             );

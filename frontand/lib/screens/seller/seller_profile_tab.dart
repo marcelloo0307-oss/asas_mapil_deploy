@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
+import '../../services/language_service.dart';
 import '../../models/user_model.dart';
+import '../../l10n/app_strings.dart';
+import '../../widgets/language_toggle.dart';
 import 'edit_store_screen.dart';
 import '../auth/login_screen.dart';
 
@@ -45,30 +48,31 @@ class _SellerProfileTabState extends State<SellerProfileTab> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Pengaturan URL Server'),
+        title: Text(S.t('api_settings')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'Gunakan http://localhost:5000 (Windows/Web), http://10.0.2.2:5000 (Android Emulator), atau IP LAN HP jika diuji fisik.',
-              style: TextStyle(fontSize: 12, color: AppTheme.textMuted),
+            Text(
+              S.t('api_settings_desc'),
+              style: const TextStyle(fontSize: 12, color: AppTheme.textMuted),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: controller,
-              decoration: const InputDecoration(hintText: 'http://localhost:5000'),
+              decoration: const InputDecoration(hintText: 'https://bakpaoku-api.vercel.app'),
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Batal')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(S.t('cancel'))),
           ElevatedButton(
-            onPressed: () {
-              ApiService().setBaseUrl(controller.text.trim());
+            onPressed: () async {
+              await ApiService().setBaseUrl(controller.text);
+              if (!ctx.mounted) return;
               Navigator.pop(ctx);
               _fetchProfile();
             },
-            child: const Text('Simpan'),
+            child: Text(S.t('save')),
           ),
         ],
       ),
@@ -79,10 +83,10 @@ class _SellerProfileTabState extends State<SellerProfileTab> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Keluar dari Akun?'),
-        content: const Text('Anda akan keluar dari sesi toko ini.'),
+        title: Text(S.t('logout_title')),
+        content: Text(S.t('logout_seller_desc')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Batal')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(S.t('cancel'))),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppTheme.dangerRed),
             onPressed: () async {
@@ -94,7 +98,7 @@ class _SellerProfileTabState extends State<SellerProfileTab> {
                 (route) => false,
               );
             },
-            child: const Text('Keluar'),
+            child: Text(S.t('yes_logout')),
           ),
         ],
       ),
@@ -107,8 +111,8 @@ class _SellerProfileTabState extends State<SellerProfileTab> {
       return const Center(child: CircularProgressIndicator(color: AppTheme.primaryOrange));
     }
 
-    final storeName = _store?.name ?? _user?.store?.name ?? 'Toko Saya';
-    final slogan = _store?.slogan ?? 'Kelezatan Bakpao Tradisional';
+    final storeName = _store?.name ?? _user?.store?.name ?? S.t('my_store_default');
+    final slogan = _store?.slogan ?? S.t('default_slogan');
     final phone = _store?.phone ?? _user?.phone ?? '-';
 
     return Scaffold(
@@ -119,9 +123,15 @@ class _SellerProfileTabState extends State<SellerProfileTab> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Profil toko',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    S.t('store_profile'),
+                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                  ),
+                  const LanguageToggle(compact: true),
+                ],
               ),
               const SizedBox(height: 20),
 
@@ -183,8 +193,8 @@ class _SellerProfileTabState extends State<SellerProfileTab> {
                   children: [
                     _buildMenuItem(
                       icon: Icons.edit_note_rounded,
-                      title: 'Edit Profil Toko',
-                      subtitle: 'Ubah nama toko, slogan, dan alamat',
+                      title: S.t('edit_store_profile'),
+                      subtitle: S.t('edit_store_subtitle'),
                       onTap: () {
                         if (_store != null) {
                           Navigator.push(
@@ -197,15 +207,22 @@ class _SellerProfileTabState extends State<SellerProfileTab> {
                     const Divider(color: Color(0xFFF1E3D3), height: 1),
                     _buildMenuItem(
                       icon: Icons.schedule_rounded,
-                      title: 'Jam Buka & Operasional',
-                      subtitle: 'Setiap Hari • 07:00 - 21:00 WIB',
+                      title: S.t('operating_hours'),
+                      subtitle: S.t('operating_hours_sub'),
                       onTap: () {},
                     ),
                     const Divider(color: Color(0xFFF1E3D3), height: 1),
                     _buildMenuItem(
+                      icon: Icons.translate_rounded,
+                      title: S.t('language'),
+                      subtitle: LanguageService().isEnglish ? 'English (Active) — Tap to switch to ID' : 'Bahasa Indonesia (Aktif) — Ketuk ke EN',
+                      onTap: () => LanguageService().toggleLanguage(),
+                    ),
+                    const Divider(color: Color(0xFFF1E3D3), height: 1),
+                    _buildMenuItem(
                       icon: Icons.dns_outlined,
-                      title: 'Pengaturan Server API',
-                      subtitle: 'Ubah URL Backend Express.js',
+                      title: S.t('api_settings'),
+                      subtitle: S.t('api_settings_seller_sub'),
                       onTap: _showServerSettingsDialog,
                     ),
                   ],
@@ -223,7 +240,7 @@ class _SellerProfileTabState extends State<SellerProfileTab> {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
                   icon: const Icon(Icons.logout_rounded, color: AppTheme.dangerRed),
-                  label: const Text('Keluar dari Akun', style: TextStyle(color: AppTheme.dangerRed, fontWeight: FontWeight.bold)),
+                  label: Text(S.t('logout'), style: const TextStyle(color: AppTheme.dangerRed, fontWeight: FontWeight.bold)),
                   onPressed: _logout,
                 ),
               ),

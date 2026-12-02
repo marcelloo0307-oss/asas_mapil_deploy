@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../services/api_service.dart';
+import '../../l10n/app_strings.dart';
 import '../seller/seller_main_screen.dart';
 import '../buyer/buyer_main_screen.dart';
 
@@ -44,7 +45,7 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Selamat datang di BakpaoKu, ${widget.name}!'),
+            content: Text(S.t('welcome_bakpaoku', {'name': widget.name})),
             backgroundColor: AppTheme.successGreen,
           ),
         );
@@ -66,7 +67,7 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(res['message'] ?? 'Gagal mendaftar.'),
+            content: Text(res['message'] ?? S.t('register_failed')),
             backgroundColor: AppTheme.dangerRed,
           ),
         );
@@ -76,7 +77,7 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Terjadi kesalahan: $e'),
+          content: Text(S.t('error_prefix', {'err': e})),
           backgroundColor: AppTheme.dangerRed,
         ),
       );
@@ -100,26 +101,26 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
                 onPressed: () => Navigator.pop(context),
               ),
               const SizedBox(height: 24),
-              const Text(
-                'Kamu ingin jadi apa?',
-                style: TextStyle(
+              Text(
+                S.t('choose_role_title'),
+                style: const TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
                   color: AppTheme.darkBrown,
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Pilih peran untuk menyesuaikan fitur akunmu.',
-                style: TextStyle(fontSize: 14, color: AppTheme.textMuted),
+              Text(
+                S.t('choose_role_subtitle'),
+                style: const TextStyle(fontSize: 14, color: AppTheme.textMuted),
               ),
               const SizedBox(height: 32),
 
               // Pilihan Pembeli
               _buildRoleCard(
                 role: 'pembeli',
-                title: 'Saya Pembeli',
-                description: 'Beli aneka bakpao kukus hangat, nikmati promo menarik, dan lacak pesananmu secara real-time.',
+                title: S.t('i_am_buyer'),
+                description: S.t('i_am_buyer_desc'),
                 icon: Icons.shopping_basket_rounded,
               ),
 
@@ -128,8 +129,8 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
               // Pilihan Penjual
               _buildRoleCard(
                 role: 'penjual',
-                title: 'Saya Penjual (UMKM)',
-                description: 'Buka toko digitalmu, upload produk bakpao, kelola stok & pesanan, dan kembangkan bisnismu.',
+                title: S.t('i_am_seller'),
+                description: S.t('i_am_seller_desc'),
                 icon: Icons.storefront_rounded,
               ),
 
@@ -146,7 +147,7 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
                           height: 22,
                           child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                         )
-                      : const Text('Daftar Sekarang'),
+                      : Text(S.t('register_now')),
                 ),
               ),
               const SizedBox(height: 16),

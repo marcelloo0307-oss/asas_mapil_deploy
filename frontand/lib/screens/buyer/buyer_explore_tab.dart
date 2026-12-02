@@ -5,6 +5,7 @@ import '../../services/api_service.dart';
 import '../../models/product_model.dart';
 import '../../models/category_model.dart';
 import '../../widgets/bakpao_image.dart';
+import '../../l10n/app_strings.dart';
 import 'product_detail_screen.dart';
 
 class BuyerExploreTab extends StatefulWidget {
@@ -71,9 +72,9 @@ class _BuyerExploreTabState extends State<BuyerExploreTab> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Jelajahi bakpao',
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
+                  Text(
+                    S.t('explore_bao'),
+                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.darkBrown),
                   ),
                   const SizedBox(height: 12),
                   // Search Bar (Screen 20 Figma)
@@ -81,7 +82,7 @@ class _BuyerExploreTabState extends State<BuyerExploreTab> {
                     controller: _searchController,
                     onSubmitted: (_) => _loadData(),
                     decoration: InputDecoration(
-                      hintText: 'Cari rasa cokelat, daging, ayam...',
+                      hintText: S.t('explore_search_hint'),
                       prefixIcon: const Icon(Icons.search_rounded, color: AppTheme.secondaryOrange),
                       suffixIcon: _searchController.text.isNotEmpty
                           ? IconButton(
@@ -105,8 +106,8 @@ class _BuyerExploreTabState extends State<BuyerExploreTab> {
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 children: [
-                  _buildChip('Semua', 'Semua'),
-                  ..._categories.map((c) => _buildChip(c.slug, c.name)),
+                  _buildChip('Semua', S.category('Semua')),
+                  ..._categories.map((c) => _buildChip(c.slug, S.category(c.name))),
                 ],
               ),
             ),
@@ -123,14 +124,14 @@ class _BuyerExploreTabState extends State<BuyerExploreTab> {
                             children: [
                               const Icon(Icons.search_off_rounded, size: 54, color: Color(0xFFC7B7A3)),
                               const SizedBox(height: 12),
-                              const Text(
-                                'Bakpao tidak ditemukan',
-                                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppTheme.darkBrown),
+                              Text(
+                                S.t('bao_not_found'),
+                                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppTheme.darkBrown),
                               ),
                               const SizedBox(height: 6),
-                              const Text(
-                                'Coba kata kunci pencarian atau kategori lain.',
-                                style: TextStyle(color: AppTheme.textMuted, fontSize: 13),
+                              Text(
+                                S.t('try_other_keyword'),
+                                style: const TextStyle(color: AppTheme.textMuted, fontSize: 13),
                               ),
                             ],
                           ),
@@ -240,7 +241,7 @@ class _BuyerExploreTabState extends State<BuyerExploreTab> {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    product.name,
+                    S.productName(product.name),
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5, color: AppTheme.darkBrown),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
