@@ -17,7 +17,16 @@ class ApiService {
 
   static String get defaultBaseUrl {
     if (_envApiUrl.isNotEmpty) return _envApiUrl;
-    if (kIsWeb) return 'http://localhost:5000';
+    if (kIsWeb) {
+      final host = Uri.base.host.toLowerCase();
+      if (host == 'localhost' || host == '127.0.0.1') {
+        return 'http://localhost:5000';
+      }
+      if (Uri.base.origin.isNotEmpty) {
+        return Uri.base.origin;
+      }
+      return '';
+    }
     try {
       if (Platform.isAndroid) return 'http://10.0.2.2:5000';
     } catch (_) {}

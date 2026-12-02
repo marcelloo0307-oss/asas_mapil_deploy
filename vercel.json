@@ -1,13 +1,17 @@
-{
-  "version": 2,
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "backand/api/index.js"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "backand/api/index.js"
-    }
-  ]
-}
+                                                          {
+                                                            "version": 2,
+                                                            "rewrites": [
+                                                              {
+                                                                "source": "/api/(.*)",
+                                                                "destination": "/api/index.js"
+                                                              },
+                                                              {
+                                                                "source": "/uploads/(.*)",
+                                                                "destination": "/api/index.js"
+                                                              },
+                                                              {
+                                                                "source": "/((?!api/|uploads/|.*\\.[\\w]+$).*)",
+                                                                "destination": "/index.html"
+                                                              }
+                                                            ]
+                                                          }
