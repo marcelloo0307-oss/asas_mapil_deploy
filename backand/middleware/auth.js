@@ -14,8 +14,16 @@ exports.protect = async (req, res, next) => {
     });
   }
 
+  const jwtSecret = process.env.JWT_SECRET;
+  if (!jwtSecret || !jwtSecret.trim()) {
+    return res.status(500).json({
+      success: false,
+      message: 'Konfigurasi server error: JWT_SECRET belum diatur pada environment variables.',
+    });
+  }
+
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'bakpaoku_super_secret_jwt_key_2026');
+    const decoded = jwt.verify(token, jwtSecret);
     const [rows] = await pool.query(
       'SELECT id, name, email, phone, role, avatar_url FROM users WHERE id = ?',
       [decoded.id]
