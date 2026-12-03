@@ -28,6 +28,23 @@ app.get('/', (req, res) => {
   });
 });
 
+// API info endpoint
+app.get('/api', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'BakpaoKu API Server aktif!',
+    endpoints: {
+      health: '/api/health',
+      auth: '/api/auth',
+      products: '/api/products',
+      categories: '/api/categories',
+      store: '/api/store',
+      orders: '/api/orders',
+      dashboard: '/api/dashboard',
+    },
+  });
+});
+
 // Health check endpoint
 app.get('/api/health', (req, res) => {
   res.status(200).json({
@@ -48,6 +65,7 @@ const dashboardRoutes = require('./routes/dashboardRoutes');
 // Mount Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
+app.use('/api/produk', productRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/store', storeRoutes);
 app.use('/api/orders', orderRoutes);
